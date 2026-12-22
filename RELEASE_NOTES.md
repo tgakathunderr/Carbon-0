@@ -6,7 +6,8 @@ A language model built on the BIB-3 brain architecture. Trained with local rules
 After pretraining the base is frozen; each user's Carbon learns new facts during sleep.
 
 ## Files
-- `carbon0_v10_device.pt` (170 MB): frozen base weights
+- `carbon0_device.pt` (170 MB): frozen base weights
+- `carbon0_base.pt` (938 MB): the same model in full training form, for further training
 - `carbon0_chat.py`: chat program (CPU). `--pure` switches off the hand-written memory rules
 - `MODEL_CARD.md`, `paper/carbon0_paper.md`, `CITATION.cff`, `LICENSE` (Apache 2.0)
 - `notebooks/`, `src/`, `results/logs/`: everything needed to rebuild and re-evaluate it

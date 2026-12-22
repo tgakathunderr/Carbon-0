@@ -106,8 +106,16 @@ The default chat (`carbon0_chat.py`) includes rules that are **not** learning:
 - fixed answers to "who are you / who made you / what can you do / are you human";
 - "i don't know yet. can you tell me?" for personal questions when nothing matches.
 
-These make the product feel reliable. **None of the results above uses them.** Run `python carbon0_chat.py carbon0_v10_device.pt yourname --pure` to switch the memory rules
+These make the product feel reliable. **None of the results above uses them.** Run `python carbon0_chat.py carbon0_device.pt yourname --pure` to switch the memory rules
 off and talk to what the weights learned.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `carbon0_device.pt` (170 MB) | Carbon 0: the weights every result was measured on |
+| `carbon0_base.pt` (938 MB) | The same model in its full training form, for anyone who wants to keep training it |
+| `carbon0_chat.py` | Chat program (CPU) |
 
 ## Use
 
@@ -116,8 +124,8 @@ Code, notebooks, logs and paper: [https://github.com/tgakathunderr/Carbon-0](htt
 
 ```bash
 pip install torch numpy
-python carbon0_chat.py carbon0_v10_device.pt yourname          # product chat (with memory rules)
-python carbon0_chat.py carbon0_v10_device.pt yourname --pure   # memory rules off
+python carbon0_chat.py carbon0_device.pt yourname          # product chat (with memory rules)
+python carbon0_chat.py carbon0_device.pt yourname --pure   # memory rules off
 ```
 Commands: `/sleep` (learn today's chat), `/new` (new chat), `/forget` (fresh Carbon), `/quit`.
 Each user's Carbon is saved in `~/.carbon0/<name>.pt`.
