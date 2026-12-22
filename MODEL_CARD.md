@@ -31,6 +31,22 @@ among 11 answers). A source check shows this comes from its weights, not from st
 
 Carbon 0 is a research release. It is small, its language is rough, and the limits below are part of the result.
 
+## Why it matters
+
+Most chatbots are frozen after training: what they seem to remember about you is text saved next to the model and
+read back in. Carbon 0 tests another way, where the model itself changes a little each night, cheaply.
+
+| What changed | Measured |
+|---|---|
+| **New facts end up in the model's own weights** | For facts told three times, one sleep takes own-words recall from 4% to **69%**, with the memory rules off |
+| **Learning needs very little extra memory** | 2.8 MB per night, against 1,550.8 MB for fine-tuning all layers of a same-size Transformer: about **550x less** |
+| **Learning is quick on an ordinary CPU** | 37.5 s per night on 4 threads, against 128.3 s: about **3.4x faster** |
+| **No backpropagation, at any stage** | Pretraining and nightly learning both use local rules only |
+
+If this scales, an assistant could learn its user on the user's own device, with no GPU and nothing uploaded. Carbon 0
+does not show that yet: it is small, it forgets over weeks, and it was measured on a cloud CPU, not a phone. The Transformer
+also keeps facts better and writes better (see the results and limits below).
+
 ## At a glance
 
 | | |
@@ -74,6 +90,7 @@ Source check (12 questions): after sleep, with stored moments switched off, 7/12
 (personal layer reset), 1/12. The recall comes from the weights.
 
 Example (memory rules off): *"what colour is a vrispo?"* -> *"a vrispo is brown."*
+A miss from the same test: *"what colour is a thwespo?"* (told: green) -> *"a xlulb is yellow."*, the other fact told that day.
 
 ### Keeping facts, compared with a Transformer of the same size
 Chat and saved text wiped before asking, so only weights can answer. Multiple choice.
@@ -89,6 +106,12 @@ Chat and saved text wiped before asking, so only weights can answer. Multiple ch
 | facts over 40 days (kept, by age 0-9 / 10-19 / 20-29 / 30-39 days) | 17.5 / 15 / 32.5 / 25% | 60 / 70 / 72.5 / 70% |
 | damage to general chat after 5 days / 40 days | +0.024 / +0.030 bits | +0.044 / +0.052 bits |
 | one night of learning (4 CPU threads) | 37.5 s, 2.8 MB extra | 128.3 s, 1550.8 MB extra |
+
+A Transformer that fine-tunes only its top two layers does about as little damage as Carbon 0 (+0.022 bits) and keeps more
+over 5 days (90%). The cost of its night was not measured, so the cost comparison is with all-layer fine-tuning only.
+
+The memory figures are the *extra* memory used while learning. The whole test process used 2.9 GB for Carbon 0 and 3.4 GB
+for the Transformer.
 
 ### Learning during a chat, without sleep (memory rules off)
 The weights change as Carbon hears you, but this gives no recall in its own words, and every learning rate tried
@@ -107,7 +130,8 @@ The default chat (`carbon0_chat.py`) includes rules that are **not** learning:
 - "i don't know yet. can you tell me?" for personal questions when nothing matches.
 
 These make the product feel reliable. **None of the results above uses them.** Run `python carbon0_chat.py carbon0_device.pt yourname --pure` to switch the memory rules
-off and talk to what the weights learned.
+off and talk to what the weights learned. The fixed identity answers stay on in `--pure`. One of them says "i learn while we
+talk"; that line is hand-written, and the tests show Carbon 0 learns in sleep, not during the chat.
 
 ## Files
 
@@ -127,6 +151,9 @@ pip install torch numpy
 python carbon0_chat.py carbon0_device.pt yourname          # product chat (with memory rules)
 python carbon0_chat.py carbon0_device.pt yourname --pure   # memory rules off
 ```
+On Windows, run `mkdir \tmp` once first (the program writes a temporary file there while loading), or set `TMPDIR` to a
+folder that exists.
+
 Commands: `/sleep` (learn today's chat), `/new` (new chat), `/forget` (fresh Carbon), `/quit`.
 Each user's Carbon is saved in `~/.carbon0/<name>.pt`.
 

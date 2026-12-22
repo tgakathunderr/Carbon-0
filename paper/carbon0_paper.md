@@ -15,8 +15,8 @@ once, and, in a new conversation, states the fact in its own words in 69% of 48 
 it first among 11 options in 92% (control: 8%). Disabling stored moments after sleep leaves recall largely intact
 (7/12 vs 8/12), while disabling the personal layer removes it (1/12), so the recall is carried by the weights. One
 night of learning costs 37.5 s and 2.8 MB of extra memory on four CPU threads, against 128.3 s and 1.55 GB for
-nightly fine-tuning of a same-size Transformer, and damages general dialogue less (+0.024 vs +0.044 bits per
-character). Carbon 0 keeps facts less well over weeks (about 22% vs 70% at 40 days), needs repetition, and its
+nightly fine-tuning of all layers of a same-size Transformer, and damages general dialogue less (+0.024 vs +0.044 bits
+per character; +0.022 when the Transformer fine-tunes only its top two layers). Carbon 0 keeps facts less well over weeks (about 22% vs 70% at 40 days), needs repetition, and its
 language is weaker (1.118 vs 0.808 bits per character). Learning during conversation without sleep changes the
 weights but yields no recall and damages the model. We release the model, code, notebooks and all logs.
 

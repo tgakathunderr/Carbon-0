@@ -15,8 +15,10 @@ After pretraining the base is frozen; each user's Carbon learns new facts during
 ## Headline numbers
 - Memory rules off, fact told 3x, one sleep, new chat: **69%** said in its own words (control 4%), **92%** by
   multiple choice (control 8%). Source check: carried by the weights (7/12 weights only vs 1/12 memory only).
-- One night of learning: 37.5 s and 2.8 MB extra (Transformer fine-tune: 128.3 s, 1.55 GB).
-- Damage to general chat: +0.024 bits after 5 days (Transformer +0.044).
+- One night of learning: 37.5 s and 2.8 MB extra (fine-tuning all layers of a same-size
+  Transformer: 128.3 s, 1.55 GB extra). About 550x less extra memory and 3.4x faster.
+- Damage to general chat: +0.024 bits after 5 days (Transformer +0.044 with all layers fine-tuned, +0.022 with
+  only its top two).
 
 ## Known limits
 Needs repetition; own-words recall shown on one kind of fact; mixes up facts told together; fades over weeks
