@@ -209,7 +209,7 @@ next model targets single-exposure learning and retention.
 ## Reproducibility
 
 Model weights, chat program, Kaggle notebooks for data, training and every evaluation, and all run logs are
-released. Evaluation seeds are fixed in the notebooks.
+released at https://github.com/tgakathunderr/Carbon-0. Evaluation seeds are fixed in the notebooks.
 
 ## References
 

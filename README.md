@@ -22,7 +22,7 @@ carbon: a thwespo is green.     (pure mode: memory rules off)
 pip install torch numpy
 python carbon0_chat.py carbon0_v10_device.pt yourname --pure
 ```
-Weights: `carbon0_v10_device.pt` (170 MB) on Hugging Face. Drop `--pure` for the product chat, which adds
+Weights: `carbon0_v10_device.pt` (170 MB) on [Hugging Face](https://huggingface.co/UnikAILab/Carbon-0). Drop `--pure` for the product chat, which adds
 hand-written memory rules (see the model card).
 
 ## Key results

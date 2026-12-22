@@ -9,5 +9,6 @@ authors:
 date-released: 2026-12-22
 version: "1.0 (v10 weights)"
 license: Apache-2.0
-repository-code: "https://github.com/tgakathunderr/BIB-3"
+repository-code: "https://github.com/tgakathunderr/Carbon-0"
+url: "https://huggingface.co/UnikAILab/Carbon-0"
 keywords: [backprop-free, local learning, continual learning, sleep consolidation, language model, BIB-3]

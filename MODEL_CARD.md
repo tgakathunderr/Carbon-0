@@ -111,6 +111,9 @@ off and talk to what the weights learned.
 
 ## Use
 
+Code, notebooks, logs and paper: [https://github.com/tgakathunderr/Carbon-0](https://github.com/tgakathunderr/Carbon-0)
+
+
 ```bash
 pip install torch numpy
 python carbon0_chat.py carbon0_v10_device.pt yourname          # product chat (with memory rules)
