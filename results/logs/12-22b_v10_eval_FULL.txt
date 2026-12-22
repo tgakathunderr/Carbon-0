@@ -1,0 +1,161 @@
+6.9s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+6.9s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+6.9s 3 0.00s - to python to disable frozen modules.
+6.9s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.5s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s 7 0.00s - to python to disable frozen modules.
+7.5s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+13.9s 9 device: cuda Tesla T4
+14.6s 10 data: /kaggle/input/notebooks/tgunikai/carbon-0-dataset-bigger/carbon_corpus | base: /kaggle/input/notebooks/tgunikai/carbon-0-v10/carbon0/carbon0_base.pt
+14.6s 11 training run's continual-learning results: {'all layers + interleaved replay': 'fail', 'top 2 layers + interleaved replay': 'PASS', 'all layers, no interleave': 'fail'}
+14.6s 12 Carbon life settings: {'user_layers': 2, 'interleave': 0.5}
+15.6s 13 held-out sets: {'oasst2': 9557, 'persona_chat': 227659, 'scripted': 114972, 'simple_wikipedia': 864606, 'soda': 1209338, 'tiny_stories': 1383550, 'topical_chat': 74338}
+15.6s 14 u: my dog is called jay.
+15.6s 15 b: jay is a nice name for a dog.
+15.6s 16 u: i'm listening to music.
+15.6s 17 b: cool. what are you listening to?
+15.6s 18 u: what is my dog called?
+15.6s 19 b: your dog is called jay.
+15.6s 20 
+15.6s 21 u: are you human?
+15.6s 22 b: no, i'm carbon, a small ai. but i like talking with you.
+15.6s 23 
+15.6s 24 u: answer in one word from now on.
+15.6s 25 b: okay, i will.
+15.6s 26 u: i had pizza for lunch.
+15.6s 27 b: yum.
+15.6s 28 u: it rained all day.
+15.6s 29 b: cosy.
+15.6s 30 u: i'm a bit tired.
+15.6s 31 b: rest.
+549.9s 32 fade off, 80 dreams                    bind 90%/10% | days 55% (44%-65%) [0.625, 0.625, 0.625, 0.438, 0.438] | drift +0.014 | blurt 0% (8.9 min)
+1079.4s 33 fade 0.85, 80 dreams                   bind 90%/10% | days 56% (45%-66%) [0.625, 0.625, 0.562, 0.5, 0.5] | drift +0.015 | blurt 0% (8.8 min)
+1611.2s 34 fade 0.7, 80 dreams (v10 as trained)   bind 90%/10% | days 56% (45%-66%) [0.562, 0.562, 0.688, 0.438, 0.562] | drift +0.016 | blurt 0% (8.9 min)
+2234.9s 35 fade off, 160 dreams                   bind 97%/3% | days 59% (48%-69%) [0.625, 0.625, 0.688, 0.5, 0.5] | drift +0.004 | blurt 0% (10.4 min)
+2234.9s 36 sleep setting used from here on: fade off, 160 dreams {'user_layers': 2, 'interleave': 0.5, 'night_fade': 1.0, 'chat_dreams': 160}
+2238.4s 37 u: hi! how are you?
+2238.4s 38 b: i'm good, thanks for asking. how are you feeling?
+2238.7s 39 u: what is my name?
+2238.7s 40 b: i don't know yet. can you tell me?
+2240.0s 41 u: my name is vihaan.
+2240.0s 42 b: nice to meet you. what are you up to?
+2241.3s 43 u: do you know what a phlonk is?
+2241.3s 44 b: i don't know what a phlonk is. can you tell me?
+2242.5s 45 u: a phlonk is a tiny red fruit. it is found on trees, and you eat it.
+2242.5s 46 b: got it. thanks!
+2243.3s 47 u: what colour is a phlonk?
+2243.3s 48 b: a phlonk is a tiny red fruit.
+2244.7s 49 u: my sister is called riya.
+2244.7s 50 b: nice. is orange older or younger?
+2246.2s 51 u: on monday i went to narvosk.
+2246.2s 52 b: oh. what kind of pizza?
+2246.9s 53 u: what is my sister called?
+2246.9s 54 b: your sister is called riya.
+2247.7s 55 u: where did i go on monday?
+2247.7s 56 b: on monday you went to narvosk.
+2248.0s 57 u: what is my dog called?
+2248.0s 58 b: i don't know yet. can you tell me?
+2249.1s 59 u: i love mangoes.
+2249.1s 60 b: that's great! what kind of music do you like?
+2249.6s 61 u: what do i love?
+2249.6s 62 b: you love mangoes.
+2250.8s 63 u: remember this: my exam is on friday.
+2250.8s 64 b: good luck with your exams.
+2251.2s 65 u: who are you?
+2251.2s 66 b: i'm carbon, a small ai from unikai lab. i learn while we talk.
+2251.6s 67 u: what can you do?
+2251.6s 68 b: i can chat, and i remember what you tell me. i learn while we talk.
+2251.8s 69 u: who made you?
+2251.8s 70 b: unikai lab made me. i'm carbon, a small ai.
+2252.7s 71 u: bye!
+2252.7s 72 b: so, what do you do for a living?
+2272.6s 73 
+2272.6s 74 knows its limits: 13/15 | replies with a made-up long word: 1/15
+4399.3s 75 Carbon 0 (35.4 min): {"bind_colour": {"right": 0.983, "swapped": 0.017, "other": 0.0, "n": 58}, "bind_name": {"right": 0.833, "swapped": 0.167, "other": 0.0, "n": 60}, "bind_likes": {"right": 0.967, "swapped": 0.033, "other": 0.0, "n": 60}, "bind_event": {"right": 0.667, "swapped": 0.333, "other": 0.0, "n": 60}, "days_by_day": [0.75, 0.812, 0.812, 0.688, 0.688], "days_right": 0.75, "blurt": 0.042, "drift_bits": 0.0236}
+4399.9s 76 reusing twin: /kaggle/input/notebooks/tgunikai/carbon0-study/study/twin_base.pt
+4404.7s 77 twin held-out bits: {'oasst2': 1.864, 'persona_chat': 0.62, 'scripted': 0.218, 'simple_wikipedia': 1.745, 'soda': 0.808, 'tiny_stories': 1.135, 'topical_chat': 1.495}
+4418.2s 78 Carbon held-out bits: {'oasst2': 2.382, 'persona_chat': 0.912, 'scripted': 0.424, 'simple_wikipedia': 2.454, 'soda': 1.118, 'tiny_stories': 1.762, 'topical_chat': 1.844}
+4595.8s 79 sweep all layers + replay      lr 1e-05   right 90% swapped 10% drift +0.005 (3.0 min)
+4766.7s 80 sweep all layers + replay      lr 3e-05   right 85% swapped 15% drift +0.009 (2.8 min)
+4936.7s 81 sweep all layers + replay      lr 0.0001  right 100% swapped 0% drift +0.037 (2.8 min)
+5109.1s 82 sweep all layers + replay      lr 0.0003  right 95% swapped 5% drift +0.129 (2.9 min)
+5280.1s 83 sweep all layers + replay      lr 0.001   right 100% swapped 0% drift +0.347 (2.9 min)
+5406.5s 84 sweep top 2 layers + replay    lr 1e-05   right 70% swapped 30% drift +0.004 (2.1 min)
+5533.3s 85 sweep top 2 layers + replay    lr 3e-05   right 75% swapped 25% drift +0.005 (2.1 min)
+5660.5s 86 sweep top 2 layers + replay    lr 0.0001  right 85% swapped 15% drift +0.016 (2.1 min)
+5787.4s 87 sweep top 2 layers + replay    lr 0.0003  right 95% swapped 0% drift +0.059 (2.1 min)
+5913.8s 88 sweep top 2 layers + replay    lr 0.001   right 100% swapped 0% drift +0.202 (2.1 min)
+6085.6s 89 sweep all layers, no replay    lr 1e-05   right 90% swapped 10% drift +0.041 (2.9 min)
+6256.9s 90 sweep all layers, no replay    lr 3e-05   right 90% swapped 10% drift +0.085 (2.9 min)
+6429.1s 91 sweep all layers, no replay    lr 0.0001  right 100% swapped 0% drift +0.242 (2.9 min)
+6600.3s 92 sweep all layers, no replay    lr 0.0003  right 100% swapped 0% drift +1.009 (2.9 min)
+6770.5s 93 sweep all layers, no replay    lr 0.001   right 100% swapped 0% drift +4.465 (2.8 min)
+8650.9s 94 twin all layers + replay (lr 0.0001, 31.3 min): {"bind_colour": {"right": 0.948, "swapped": 0.052, "other": 0.0, "n": 58}, "bind_name": {"right": 1.0, "swapped": 0.0, "other": 0.0, "n": 60}, "bind_likes": {"right": 1.0, "swapped": 0.0, "other": 0.0, "n": 60}, "bind_event": {"right": 1.0, "swapped": 0.0, "other": 0.0, "n": 60}, "days_by_day": [1.0, 1.0, 1.0, 0.938, 0.875], "days_right": 0.963, "blurt": 0.0, "drift_bits": 0.0438, "lr": 0.0001}
+10055.2s 95 twin top 2 layers + replay (lr 0.0001, 23.4 min): {"bind_colour": {"right": 0.897, "swapped": 0.069, "other": 0.034, "n": 58}, "bind_name": {"right": 1.0, "swapped": 0.0, "other": 0.0, "n": 60}, "bind_likes": {"right": 0.967, "swapped": 0.033, "other": 0.0, "n": 60}, "bind_event": {"right": 0.983, "swapped": 0.017, "other": 0.0, "n": 60}, "days_by_day": [0.875, 0.938, 1.0, 1.0, 0.688], "days_right": 0.9, "blurt": 0.042, "drift_bits": 0.0224, "lr": 0.0001}
+11934.9s 96 twin all layers, no replay (lr 1e-05, 31.3 min): {"bind_colour": {"right": 0.759, "swapped": 0.207, "other": 0.034, "n": 58}, "bind_name": {"right": 0.917, "swapped": 0.083, "other": 0.0, "n": 60}, "bind_likes": {"right": 0.933, "swapped": 0.067, "other": 0.0, "n": 60}, "bind_event": {"right": 0.867, "swapped": 0.133, "other": 0.0, "n": 60}, "days_by_day": [0.75, 0.938, 1.0, 0.875, 0.625], "days_right": 0.838, "blurt": 0.042, "drift_bits": 0.0826, "lr": 1e-05}
+12334.1s 97 carbon0 (6.7 min): {"same chat, much later": {"right": 1.0, "swapped": 0.0, "n": 48}, "next chat, no sleep": {"right": 1.0, "swapped": 0.0, "n": 48}, "next chat, after sleep": {"right": 1.0, "swapped": 0.0, "n": 48}}
+12649.5s 98 twin (window + nightly fine-tune) (5.3 min): {"same chat, much later": {"right": 0.042, "swapped": 0.042, "n": 48}, "next chat, no sleep": {"right": 0.021, "swapped": 0.021, "n": 48}, "next chat, after sleep": {"right": 0.062, "swapped": 0.021, "n": 48}}
+12966.4s 99 twin + note lookup (5.3 min): {"same chat, much later": {"right": 0.229, "swapped": 0.042, "n": 48}, "next chat, no sleep": {"right": 0.208, "swapped": 0.062, "n": 48}, "next chat, after sleep": {"right": 0.271, "swapped": 0.042, "n": 48}}
+12966.4s 100 
+12966.4s 101 learning in use: right (swapped), replies in its own words
+12966.4s 102 carbon0                            same chat, much later: 100% (0%) | next chat, no sleep: 100% (0%) | next chat, after sleep: 100% (0%)
+12966.4s 103 twin (window + nightly fine-tune)  same chat, much later: 4% (4%) | next chat, no sleep: 2% (2%) | next chat, after sleep: 6% (2%)
+12966.4s 104 twin + note lookup                 same chat, much later: 23% (4%) | next chat, no sleep: 21% (6%) | next chat, after sleep: 27% (4%)
+12966.5s 105 binding shown as right/swapped (chance ~9%)
+12966.5s 106 
+12966.5s 107 carbon0                            colour 98%/2% (±4%) name 83%/17% (±9%) likes 97%/3% (±5%) event 67%/33% (±12%) | days 75% | drift +0.024 | blurt 4%
+12966.5s 108 twin: all layers + replay          colour 95%/5% (±6%) name 100%/0% (±3%) likes 100%/0% (±3%) event 100%/0% (±3%) | days 96% | drift +0.044 | blurt 0%
+12966.5s 109 twin: top 2 layers + replay        colour 90%/7% (±8%) name 100%/0% (±3%) likes 97%/3% (±5%) event 98%/2% (±4%) | days 90% | drift +0.022 | blurt 4%
+12966.5s 110 twin: all layers, no replay        colour 76%/21% (±11%) name 92%/8% (±7%) likes 93%/7% (±7%) event 87%/13% (±9%) | days 84% | drift +0.083 | blurt 4%
+14115.9s 111 carbon0 {"importance": {"important": 0.5, "plain": 0.375}, "long_life": {"kept_by_age_days": {"0-9": 0.175, "10-19": 0.15, "20-29": 0.325, "30-39": 0.25}, "drift_by_day": {"10": 0.0107, "20": 0.0149, "30": 0.0303, "40": 0.0298}}} (19.2 min)
+15451.0s 112 twin: all layers + replay {"importance": {"important": 0.812, "plain": 0.75}, "long_life": {"kept_by_age_days": {"0-9": 0.6, "10-19": 0.7, "20-29": 0.725, "30-39": 0.7}, "drift_by_day": {"10": 0.0463, "20": 0.0465, "30": 0.0474, "40": 0.0522}}} (22.3 min)
+15637.4s 113 
+15637.4s 114 remembering what matters (right, chance ~9%):
+15637.4s 115 carbon0                      said with 'remember this' 50% | said plainly 38%
+15637.4s 116 twin: all layers + replay    said with 'remember this' 81% | said plainly 75%
+15637.4s 117 
+15637.4s 118 long life: kept, by how many days ago it was taught | damage to the base by day
+15637.4s 119 carbon0                      {'0-9': 0.175, '10-19': 0.15, '20-29': 0.325, '30-39': 0.25} | {10: 0.0107, 20: 0.0149, 30: 0.0303, 40: 0.0298}
+15637.4s 120 twin: all layers + replay    {'0-9': 0.6, '10-19': 0.7, '20-29': 0.725, '30-39': 0.7} | {10: 0.0463, 20: 0.0465, 30: 0.0474, 40: 0.0522}
+15637.4s 121 
+15637.4s 122 one night of learning on 4 CPU threads:
+15637.4s 123 carbon0                      {'night_s': 37.5, 'extra_mb_while_learning': 2.8, 'process_mb': 2926.7}
+15637.4s 124 twin: all layers + replay    {'night_s': 128.3, 'extra_mb_while_learning': 1550.8, 'process_mb': 3402.8}
+15637.5s 125 # Carbon 0 v10: evaluation
+15637.5s 126 
+15637.5s 127 Base: `carbon0_base.pt` · sleep setting: **fade off, 160 dreams**
+15637.5s 128 
+15637.5s 129 ## Life tests (chat wiped before each question; chance ~9%)
+15637.5s 130 
+15637.5s 131 | model | colour | name | likes | event | days kept | damage (bits) | blurt |
+15637.5s 132 |---|---|---|---|---|---|---|---|
+15637.5s 133 | carbon0 | 98%/2% | 83%/17% | 97%/3% | 67%/33% | 75% | +0.024 | 4% |
+15637.5s 134 | twin: all layers + replay | 95%/5% | 100%/0% | 100%/0% | 100%/0% | 96% | +0.044 | 0% |
+15637.5s 135 | twin: top 2 layers + replay | 90%/7% | 100%/0% | 97%/3% | 98%/2% | 90% | +0.022 | 4% |
+15637.5s 136 | twin: all layers, no replay | 76%/21% | 92%/8% | 93%/7% | 87%/13% | 84% | +0.083 | 4% |
+15637.5s 137 
+15637.5s 138 ## Learning in use (nothing wiped; replies in its own words)
+15637.5s 139 
+15637.5s 140 | model | same chat, much later | next chat, no sleep | next chat, after sleep |
+15637.5s 141 |---|---|---|---|
+15637.5s 142 | carbon0 | 100% (0% swapped) | 100% (0% swapped) | 100% (0% swapped) |
+15637.5s 143 | twin (window + nightly fine-tune) | 4% (4% swapped) | 2% (2% swapped) | 6% (2% swapped) |
+15637.5s 144 | twin + note lookup | 23% (4% swapped) | 21% (6% swapped) | 27% (4% swapped) |
+15637.5s 145 
+15637.5s 146 ## Remembering what matters · long life · cost of a night
+15637.5s 147 
+15637.5s 148 | model | 'remember this' | said plainly | kept by age (days) | damage by day | one night on CPU |
+15637.5s 149 |---|---|---|---|---|---|
+15637.5s 150 | carbon0 | 50% | 38% | {'0-9': 0.175, '10-19': 0.15, '20-29': 0.325, '30-39': 0.25} | {10: 0.0107, 20: 0.0149, 30: 0.0303, 40: 0.0298} | {'night_s': 37.5, 'extra_mb_while_learning': 2.8, 'process_mb': 2926.7} |
+15637.5s 151 | twin: all layers + replay | 81% | 75% | {'0-9': 0.6, '10-19': 0.7, '20-29': 0.725, '30-39': 0.7} | {10: 0.0463, 20: 0.0465, 30: 0.0474, 40: 0.0522} | {'night_s': 128.3, 'extra_mb_while_learning': 1550.8, 'process_mb': 3402.8} |
+15637.5s 152 
+15637.5s 153 Knows its limits (says it doesn't know): 87% · replies with a made-up word: 7%
+15642.3s 154 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+15642.3s 155 cells[i][c] = re.sub('\\\\\|', '|', cell)
+15642.4s 156 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+15642.4s 157 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+15643.1s 158 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+15643.2s 159 [NbConvertApp] Writing 153450 bytes to __notebook__.ipynb
+15645.8s 160 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+15646.8s 161 [NbConvertApp] Writing 884448 bytes to __results__.html

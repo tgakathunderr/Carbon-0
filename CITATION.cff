@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Carbon 0, please cite it as below."
+title: "Carbon 0: A Backprop-Free Language Model That Learns New Facts in Sleep"
+type: software
+authors:
+  - family-names: Agrawal
+    given-names: Vihaan
+    affiliation: "UnikAI Lab (Nucleus AI)"
+date-released: 2026-12-22
+version: "1.0 (v10 weights)"
+license: Apache-2.0
+repository-code: "https://github.com/tgakathunderr/BIB-3"
+keywords: [backprop-free, local learning, continual learning, sleep consolidation, language model, BIB-3]

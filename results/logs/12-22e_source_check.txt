@@ -1,0 +1,13 @@
+what colour is a thwespo? | both: a xlulb is yellow. | weights: a xlulb is yellow. | moments: a thooshoon is green.
+what colour is a xlulb? | both: it is yellow, because a xlulb is yellow. | weights: a xlulb is yellow. | moments: a kelux is blue.
+what colour is a xlundo? | both: a xlundo is white. | weights: a xlundo is white. | moments: a nunoo is a small green fruit. it is found on bushes, and you eat it.
+what colour is a thwilbo? | both: a thwilbo is yellow. | weights: a xlundo is white. | moments: a thoon is green.
+what colour is a xlulbix? | both: a xlulbix is pink. | weights: a xlulbix is pink. | moments: a x is blue.
+what colour is a vrispo? | both: a vrispo is brown. | weights: a vrispo is brown. | moments: a vimoon is pink.
+what colour is a phund? | both: a phund is orange. | weights: a phund is orange. | moments: a shaind is brown.
+what colour is a yrusp? | both: a phund is orange. | weights: a yrusp is orange. | moments: a yeshooos is grey.
+what colour is a cvasp? | both: a thwusp is pink. | weights: a thwusp is pink. | moments: a shair is black.
+what colour is a thwusp? | both: a thwusp is pink. | weights: a thwusp is pink. | moments: a shaishos is brown.
+what colour is a cvaspet? | both: a cvaspet is blue. | weights: a cvaspet is blue. | moments: it is brown, because a stethoor is brown.
+what colour is a vrelbix? | both: a cvaspet is blue. | weights: a cvaspet is blue. | moments: a door is grey.
+RESULT {"both": "8/12", "weights only": "7/12", "stored moments only": "1/12"} 6 min

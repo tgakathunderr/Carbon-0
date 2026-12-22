@@ -1,0 +1,17 @@
+{
+ "id": "tgunikai/carbon-0-fix-forgetting",
+ "title": "Carbon 0 fix forgetting",
+ "code_file": "carbon0_fix_forgetting.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [
+  "tgunikai/carbon-0-v10",
+  "tgunikai/carbon-0-dataset-bigger"
+ ]
+}

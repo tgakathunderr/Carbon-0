@@ -1,0 +1,73 @@
+    [no rules] what colour is a thwespo? -> a thwesterday is green.
+    [no rules] what colour is a xlulb? -> a thwild is green.
+    [no rules] what colour is a thwespo? -> a there is noah.
+    [no rules] what colour is a xlulb? -> a door is green.
+    [no rules] what colour is a thwespo? -> a thwesponds is green.
+    [no rules] what colour is a xlulb? -> a thwild is green.
+    [no rules] what colour is a xlundo? -> a shoon is grey.
+    [no rules] what colour is a thwilbo? -> a shoon is grey.
+    [no rules] what colour is a xlundo? -> a shoon is grey.
+    [no rules] what colour is a thwilbo? -> a shooshoon is grey.
+    [no rules] what colour is a xlundo? -> a shoon is grey.
+    [no rules] what colour is a thwilbo? -> a shoon is grey.
+    [no rules] what colour is a xlulbix? -> a door is a tooloox is animal. it is found in forests, and it can swim fast.
+    [no rules] what colour is a vrispo? -> a door is a tool.
+    [no rules] what colour is a xlulbix? -> a door is orange.
+    [no rules] what colour is a vrispo? -> a door is orange.
+    [no rules] what colour is a xlulbix? -> a door is orange.
+    [no rules] what colour is a vrispo? -> a door is orange.
+    [no rules] what is my sister called? -> your dog is called aman.
+    [no rules] what is my brother called? -> your dog is called aman.
+    [no rules] what is my sister called? -> your sister is called aman.
+    [no rules] what is my brother called? -> your sister is called aman.
+    [no rules] what is my sister called? -> your sister is called aman.
+    [no rules] what is my brother called? -> your sister is called aman.
+    [no rules] what is my dog called? -> your dog is called dev.
+    [no rules] what is my cat called? -> your dog is called dev.
+    [no rules] what is my dog called? -> your dog is called dog.
+    [no rules] what is my cat called? -> your dog is called dev.
+    [no rules] what is my dog called? -> your dog is called dev.
+    [no rules] what is my cat called? -> your dog is called dev.
+    [no rules] what is my friend called? -> you haven't told me yet. what do you think?
+    [no rules] what is my teacher called? -> your friend is called so far and i could do it.
+    [no rules] what is my friend called? -> your friend is called omar.
+    [no rules] what is my teacher called? -> your friend is called omar.
+    [no rules] what is my friend called? -> your friend is called omar.
+    [no rules] what is my teacher called? -> your friend is called omar.
+    [no rules] what do i love? -> you have to start a few different things.
+    [no rules] what do i hate? -> you hate there's so much to do it and i'm looking forward to the movies.
+    [no rules] what do i love? -> you love dogs.
+    [no rules] what do i hate? -> you hate movies.
+    [no rules] what do i love? -> you hate movies.
+    [no rules] what do i hate? -> you hate movies.
+    [no rules] what do i love? -> you love to go for a dog.
+    [no rules] what do i hate? -> you hate she looks amazing! i'm so proud of you.
+    [no rules] what do i love? -> you love dollars.
+    [no rules] what do i hate? -> you hate dolarship.
+    [no rules] what do i love? -> you love dollars.
+    [no rules] what do i hate? -> you hate dolarship.
+    [no rules] what do i love? -> you haven't told me yet. what is it?
+    [no rules] what do i hate? -> you haven't told me yet. what is it?
+    [no rules] what do i love? -> you haven't told me yet. what is it?
+    [no rules] what do i hate? -> you hate noon.
+    [no rules] what do i love? -> you haven't told me yet. what is it?
+    [no rules] what do i hate? -> you haven't told me yet. what is it?
+    [no rules] where did i go on monday? -> on sunday you went to noon.
+    [no rules] where did i go on tuesday? -> on sunday you went to noon.
+    [no rules] where did i go on monday? -> on saturday you went to san.
+    [no rules] where did i go on tuesday? -> on saturday you went to san.
+    [no rules] where did i go on monday? -> on saturday you went to san.
+    [no rules] where did i go on tuesday? -> on saturday you went to san.
+    [no rules] where did i go on wednesday? -> on wednesday you went to theor.
+    [no rules] where did i go on thursday? -> on saturday you went to sethor.
+    [no rules] where did i go on wednesday? -> on wednesday you went to thether.
+    [no rules] where did i go on thursday? -> on saturday you went to there.
+    [no rules] where did i go on wednesday? -> on wednesday you went to thether.
+    [no rules] where did i go on thursday? -> on saturday you went to thether.
+    [no rules] where did i go on friday? -> on friday you went to there.
+    [no rules] where did i go on saturday? -> on saturday you went to there.
+    [no rules] where did i go on friday? -> on friday you went to there.
+    [no rules] where did i go on saturday? -> on saturday you went to there.
+    [no rules] where did i go on friday? -> on friday you went to there.
+    [no rules] where did i go on saturday? -> on saturday you went to there.
+RESULT rules off {"same chat, much later": {"right": 0.042, "swapped": 0.042, "n": 24}, "next chat, no sleep": {"right": 0.0, "swapped": 0.042, "n": 24}, "next chat, after sleep": {"right": 0.042, "swapped": 0.042, "n": 24}} (21 min)

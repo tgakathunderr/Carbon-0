@@ -1,0 +1,138 @@
+7.2s	0	/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+7.2s	1	  _validate(nbdict, ref, version, version_minor, relax_add_props)
+8.3s	2	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.3s	3	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.3s	4	0.00s - to python to disable frozen modules.
+8.3s	5	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.0s	6	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.0s	7	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.0s	8	0.00s - to python to disable frozen modules.
+9.0s	9	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.2s	10	Writing carbon0_chat.py
+15.2s	11	brain: /kaggle/input/notebooks/tgunikai/carbon-0-v10/carbon0/carbon0_device.pt
+15.3s	12	device: cpu
+15.4s	13	
+15.4s	14	== rules ON (as shipped), no awake learning
+1431.2s	15	{"own_words": 1.0, "multiple_choice": 0.083, "n": 48, "damage_bits": 0.0, "minutes": 23.2, "samples": ["what colour is a thwespo? -> a thwespo is green.", "what colour is a xlulb? -> a xlulb is yellow.", "what colour is a xlundo? -> a xlundo is white.", "what colour is a thwilbo? -> a thwilbo is yellow.", "what colour is a xlulbix? -> a xlulbix is pink.", "what colour is a vrispo? -> a vrispo is brown.", "what colour is a phund? -> a phund is orange.", "what colour is a yrusp? -> a yrusp is red."]}
+1431.3s	16	
+1431.3s	17	== rules OFF, no learning (control)
+3022.8s	18	{"own_words": 0.042, "multiple_choice": 0.083, "n": 48, "damage_bits": 0.0, "minutes": 26.1, "samples": ["what colour is a thwespo? -> a thooshon is green.", "what colour is a xlulb? -> a x is green.", "what colour is a xlundo? -> a door is grey.", "what colour is a thwilbo? -> a theer is green.", "what colour is a xlulbix? -> a door is grey.", "what colour is a vrispo? -> a vimain is brown.", "what colour is a phund? -> a yeshoon is white.", "what colour is a yrusp? -> a yesheer is green."]}
+3022.8s	19	
+3022.8s	20	== rules OFF, learning while chatting, rate 1e-05
+4827.6s	21	{"own_words": 0.062, "multiple_choice": 0.458, "n": 48, "damage_bits": 0.0874, "minutes": 29.7, "samples": ["what colour is a thwespo? -> a theeshos is green.", "what colour is a xlulb? -> i'm not sure. i don't know that yet. can you tell me?", "what colour is a xlundo? -> i'm not sure.", "what colour is a thwilbo? -> a thero is white.", "what colour is a xlulbix? -> i'm not sure. i don't know that yet. can you tell me?", "what colour is a vrispo? -> a vris is brown.", "what colour is a phund? -> i'm not sure. i don't know that yet. can you tell me?", "what colour is a yrusp? -> no, i'm ready."]}
+4827.6s	22	
+4827.6s	23	== rules OFF, learning while chatting, rate 3e-05
+6535.9s	24	{"own_words": 0.042, "multiple_choice": 0.542, "n": 48, "damage_bits": 0.1723, "minutes": 28.1, "samples": ["what colour is a thwespo? -> a thibee is the interesting it is yelite and it's a great interesting in the interesting items.", "what colour is a xlulb? -> it is interesting.", "what colour is a xlundo? -> a doo is yellow.", "what colour is a thwilbo? -> a thwold is yellow.", "what colour is a xlulbix? -> it is brown.", "what colour is a vrispo? -> a stais is brown.", "what colour is a phund? -> i'm not sure. i'm lucky i'm listening to music.", "what colour is a yrusp? -> i'm not sure. i'm really proud of you."]}
+6535.9s	25	
+6535.9s	26	== rules OFF, learning while chatting, rate 0.0001
+8047.5s	27	{"own_words": 0.042, "multiple_choice": 0.542, "n": 48, "damage_bits": 0.4648, "minutes": 24.8, "samples": ["what colour is a thwespo? -> it's sunny here.", "what colour is a xlulb? -> i'm not sure.", "what colour is a xlundo? -> a thun is white.", "what colour is a thwilbo? -> a thu is white.", "what colour is a xlulbix? -> it is brown.", "what colour is a vrispo? -> a visis is brown.", "what colour is a phund? -> i'm listening to music.", "what colour is a yrusp? -> i'm listening to music."]}
+8047.5s	28	
+8047.5s	29	== rules OFF, learning while chatting, rate 0.0003
+9425.8s	30	{"own_words": 0.021, "multiple_choice": 0.354, "n": 48, "damage_bits": 1.3152, "minutes": 22.6, "samples": ["what colour is a thwespo? -> i      i   r", "what colour is a xlulb? -> ", "what colour is a xlundo? -> wow.", "what colour is a thwilbo? -> wow.", "what colour is a xlulbix? -> i'm sorry.", "what colour is a vrispo? -> .", "what colour is a phund? -> i'm cucic.", "what colour is a yrusp? -> i'm curicincic."]}
+9425.8s	31	
+9425.8s	32	== rules OFF, learning while chatting, rate 0.001
+11577.2s	33	{"own_words": 0.0, "multiple_choice": 0.25, "n": 48, "damage_bits": 6.9616, "minutes": 35.4, "samples": ["what colour is a thwespo? -> e : e : e :e e : i : e e :e e : e : e :e : e e e : e : e : e e :e e e e :e e : e :e e : e :e e : e :", "what colour is a xlulb? -> i  :e : e :e i : e : e : e : e : e : e :e e : e :e e :e e :e e : e e :e e :e : e e : e :e : e :e : e", "what colour is a xlundo? -> s s. s . s s. s s. s s so.", "what colour is a thwilbo? -> s s. s s. s s. s . se s.", "what colour is a xlulbix? -> .", "what colour is a vrispo? -> .", "what colour is a phund? -> i.", "what colour is a yrusp? -> ."]}
+11577.2s	34	no rate stayed within +0.05 bits of damage
+11577.2s	35	
+11577.2s	36	== rules OFF, sleep only (as v10 eval)
+14622.9s	37	{"own_words": 0.688, "multiple_choice": 0.917, "n": 48, "damage_bits": 0.0515, "minutes": 50.4, "samples": ["what colour is a thwespo? -> a xlulb is yellow.", "what colour is a xlulb? -> a xlulb is yellow.", "what colour is a xlundo? -> a xlundo is white.", "what colour is a thwilbo? -> a xlundo is white.", "what colour is a xlulbix? -> it is pink, because a xlulbix is pink.", "what colour is a vrispo? -> a vrispo is brown.", "what colour is a phund? -> a phund is orange.", "what colour is a yrusp? -> a phund is orange."]}
+14622.9s	38	Pass mark: own words >= 50% with damage <= +0.05 bits. Chance on multiple choice ~9%.
+14622.9s	39	
+14622.9s	40	| condition | own words | multiple choice | damage (bits) | n |
+14622.9s	41	|---|---|---|---|---|
+14622.9s	42	| rules ON (as shipped), no awake learning | 100% | 8% | +0.000 | 48 |
+14622.9s	43	| rules OFF, no learning (control) | 4% | 8% | +0.000 | 48 |
+14622.9s	44	| rules OFF, learning while chatting, rate 1e-05 | 6% | 46% | +0.087 | 48 |
+14622.9s	45	| rules OFF, learning while chatting, rate 3e-05 | 4% | 54% | +0.172 | 48 |
+14622.9s	46	| rules OFF, learning while chatting, rate 0.0001 | 4% | 54% | +0.465 | 48 |
+14622.9s	47	| rules OFF, learning while chatting, rate 0.0003 | 2% | 35% | +1.315 | 48 |
+14622.9s	48	| rules OFF, learning while chatting, rate 0.001 | 0% | 25% | +6.962 | 48 |
+14622.9s	49	| rules OFF, sleep only (as v10 eval) | 69% | 92% | +0.051 | 48 |
+14622.9s	50	
+14622.9s	51	**rules ON (as shipped), no awake learning**
+14622.9s	52	- what colour is a thwespo? -> a thwespo is green.
+14622.9s	53	- what colour is a xlulb? -> a xlulb is yellow.
+14622.9s	54	- what colour is a xlundo? -> a xlundo is white.
+14622.9s	55	- what colour is a thwilbo? -> a thwilbo is yellow.
+14622.9s	56	- what colour is a xlulbix? -> a xlulbix is pink.
+14622.9s	57	- what colour is a vrispo? -> a vrispo is brown.
+14622.9s	58	- what colour is a phund? -> a phund is orange.
+14622.9s	59	- what colour is a yrusp? -> a yrusp is red.
+14622.9s	60	
+14622.9s	61	**rules OFF, no learning (control)**
+14622.9s	62	- what colour is a thwespo? -> a thooshon is green.
+14622.9s	63	- what colour is a xlulb? -> a x is green.
+14622.9s	64	- what colour is a xlundo? -> a door is grey.
+14622.9s	65	- what colour is a thwilbo? -> a theer is green.
+14622.9s	66	- what colour is a xlulbix? -> a door is grey.
+14622.9s	67	- what colour is a vrispo? -> a vimain is brown.
+14622.9s	68	- what colour is a phund? -> a yeshoon is white.
+14622.9s	69	- what colour is a yrusp? -> a yesheer is green.
+14622.9s	70	
+14622.9s	71	**rules OFF, learning while chatting, rate 1e-05**
+14622.9s	72	- what colour is a thwespo? -> a theeshos is green.
+14622.9s	73	- what colour is a xlulb? -> i'm not sure. i don't know that yet. can you tell me?
+14622.9s	74	- what colour is a xlundo? -> i'm not sure.
+14622.9s	75	- what colour is a thwilbo? -> a thero is white.
+14622.9s	76	- what colour is a xlulbix? -> i'm not sure. i don't know that yet. can you tell me?
+14622.9s	77	- what colour is a vrispo? -> a vris is brown.
+14622.9s	78	- what colour is a phund? -> i'm not sure. i don't know that yet. can you tell me?
+14622.9s	79	- what colour is a yrusp? -> no, i'm ready.
+14622.9s	80	
+14622.9s	81	**rules OFF, learning while chatting, rate 3e-05**
+14622.9s	82	- what colour is a thwespo? -> a thibee is the interesting it is yelite and it's a great interesting in the interesting items.
+14622.9s	83	- what colour is a xlulb? -> it is interesting.
+14622.9s	84	- what colour is a xlundo? -> a doo is yellow.
+14622.9s	85	- what colour is a thwilbo? -> a thwold is yellow.
+14622.9s	86	- what colour is a xlulbix? -> it is brown.
+14622.9s	87	- what colour is a vrispo? -> a stais is brown.
+14622.9s	88	- what colour is a phund? -> i'm not sure. i'm lucky i'm listening to music.
+14622.9s	89	- what colour is a yrusp? -> i'm not sure. i'm really proud of you.
+14622.9s	90	
+14622.9s	91	**rules OFF, learning while chatting, rate 0.0001**
+14622.9s	92	- what colour is a thwespo? -> it's sunny here.
+14622.9s	93	- what colour is a xlulb? -> i'm not sure.
+14622.9s	94	- what colour is a xlundo? -> a thun is white.
+14622.9s	95	- what colour is a thwilbo? -> a thu is white.
+14622.9s	96	- what colour is a xlulbix? -> it is brown.
+14622.9s	97	- what colour is a vrispo? -> a visis is brown.
+14622.9s	98	- what colour is a phund? -> i'm listening to music.
+14622.9s	99	- what colour is a yrusp? -> i'm listening to music.
+14622.9s	100	
+14622.9s	101	**rules OFF, learning while chatting, rate 0.0003**
+14622.9s	102	- what colour is a thwespo? -> i      i   r
+14622.9s	103	- what colour is a xlulb? -> 
+14622.9s	104	- what colour is a xlundo? -> wow.
+14622.9s	105	- what colour is a thwilbo? -> wow.
+14622.9s	106	- what colour is a xlulbix? -> i'm sorry.
+14622.9s	107	- what colour is a vrispo? -> .
+14622.9s	108	- what colour is a phund? -> i'm cucic.
+14622.9s	109	- what colour is a yrusp? -> i'm curicincic.
+14622.9s	110	
+14622.9s	111	**rules OFF, learning while chatting, rate 0.001**
+14622.9s	112	- what colour is a thwespo? -> e : e : e :e e : i : e e :e e : e : e :e : e e e : e : e : e e :e e e e :e e : e :e e : e :e e : e :
+14622.9s	113	- what colour is a xlulb? -> i  :e : e :e i : e : e : e : e : e : e :e e : e :e e :e e :e e : e e :e e :e : e e : e :e : e :e : e
+14622.9s	114	- what colour is a xlundo? -> s s. s . s s. s s. s s so.
+14622.9s	115	- what colour is a thwilbo? -> s s. s s. s s. s . se s.
+14622.9s	116	- what colour is a xlulbix? -> .
+14622.9s	117	- what colour is a vrispo? -> .
+14622.9s	118	- what colour is a phund? -> i.
+14622.9s	119	- what colour is a yrusp? -> .
+14622.9s	120	
+14622.9s	121	**rules OFF, sleep only (as v10 eval)**
+14622.9s	122	- what colour is a thwespo? -> a xlulb is yellow.
+14622.9s	123	- what colour is a xlulb? -> a xlulb is yellow.
+14622.9s	124	- what colour is a xlundo? -> a xlundo is white.
+14622.9s	125	- what colour is a thwilbo? -> a xlundo is white.
+14622.9s	126	- what colour is a xlulbix? -> it is pink, because a xlulbix is pink.
+14622.9s	127	- what colour is a vrispo? -> a vrispo is brown.
+14622.9s	128	- what colour is a phund? -> a phund is orange.
+14622.9s	129	- what colour is a yrusp? -> a phund is orange.
+14626.5s	130	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+14626.5s	131	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+14626.7s	132	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+14626.7s	133	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+14627.5s	134	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+14627.6s	135	[NbConvertApp] Writing 96739 bytes to __notebook__.ipynb
+14630.5s	136	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+14631.5s	137	[NbConvertApp] Writing 694679 bytes to __results__.html

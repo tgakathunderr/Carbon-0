@@ -1,0 +1,274 @@
+8.7s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.7s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.7s 3 0.00s - to python to disable frozen modules.
+8.7s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.3s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.3s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.3s 7 0.00s - to python to disable frozen modules.
+9.3s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+18.1s 9 device: cuda Tesla T4
+18.4s 10 data: /kaggle/input/notebooks/tgunikai/carbon-0-dataset-bigger/carbon_corpus | alphabet 49
+19.5s 11 held-out sets: {'oasst2': 9557, 'persona_chat': 227659, 'scripted': 114972, 'simple_wikipedia': 864606, 'soda': 1209338, 'tiny_stories': 1383550, 'topical_chat': 74338}
+19.5s 12 u: my dog is called jay.
+19.5s 13 b: jay is a nice name for a dog.
+19.5s 14 u: i'm listening to music.
+19.5s 15 b: cool. what are you listening to?
+19.5s 16 u: what is my dog called?
+19.5s 17 b: your dog is called jay.
+19.5s 18 
+19.5s 19 u: are you human?
+19.5s 20 b: no, i'm carbon, a small ai. but i like talking with you.
+19.5s 21 
+19.5s 22 u: answer in one word from now on.
+19.5s 23 b: okay, i will.
+19.5s 24 u: i had pizza for lunch.
+19.5s 25 b: yum.
+19.5s 26 u: it rained all day.
+19.5s 27 b: cosy.
+19.5s 28 u: i'm a bit tired.
+19.5s 29 b: rest.
+20.8s 30 Carbon 0 size XL: 25.27M forward synapses (the 'parameters'), 21.17M feedback, 1.23M fixed; total 47.67M
+24.9s 31 scripted lessons thinned: 395,411 -> 372,317 pieces
+27.5s 32 childhood: 224.6M symbols
+193.4s 33 {"stage": "childhood", "chars": 2000128, "of": 224576610, "chars_per_s": 12589, "eta_min": 294.7, "sleeps": 3, "bits_scripted": 1.635, "bits_soda": 1.737, "bits_tiny_stories": 2.092, "bits_topical_chat": 2.452}
+366.7s 34 {"stage": "childhood", "chars": 4000256, "of": 224576610, "chars_per_s": 12041, "eta_min": 305.3, "sleeps": 7, "bits_scripted": 1.378, "bits_soda": 1.625, "bits_tiny_stories": 1.991, "bits_topical_chat": 2.344}
+540.4s 35 {"stage": "childhood", "chars": 6000384, "of": 224576610, "chars_per_s": 11875, "eta_min": 306.8, "sleeps": 11, "bits_scripted": 1.315, "bits_soda": 1.572, "bits_tiny_stories": 1.901, "bits_topical_chat": 2.282}
+714.9s 36 {"stage": "childhood", "chars": 8000512, "of": 224576610, "chars_per_s": 11767, "eta_min": 306.8, "sleeps": 15, "bits_scripted": 1.209, "bits_soda": 1.495, "bits_tiny_stories": 1.862, "bits_topical_chat": 2.226}
+888.9s 37 {"stage": "childhood", "chars": 10000640, "of": 224576610, "chars_per_s": 11711, "eta_min": 305.4, "sleeps": 19, "bits_scripted": 1.127, "bits_soda": 1.467, "bits_tiny_stories": 1.812, "bits_topical_chat": 2.197}
+1062.6s 38 {"stage": "childhood", "chars": 12000768, "of": 224576610, "chars_per_s": 11676, "eta_min": 303.4, "sleeps": 23, "bits_scripted": 1.069, "bits_soda": 1.417, "bits_tiny_stories": 1.756, "bits_topical_chat": 2.151}
+1238.0s 39 {"stage": "childhood", "chars": 14000896, "of": 224576610, "chars_per_s": 21, "eta_min": 168304.5, "sleeps": 27, "bits_scripted": 0.971, "bits_soda": 1.396, "bits_tiny_stories": 1.74, "bits_topical_chat": 2.159}
+1411.7s 40 {"stage": "childhood", "chars": 16001024, "of": 224576610, "chars_per_s": 1471, "eta_min": 2363.3, "sleeps": 31, "bits_scripted": 0.977, "bits_soda": 1.404, "bits_tiny_stories": 1.725, "bits_topical_chat": 2.139}
+1585.3s 41 {"stage": "childhood", "chars": 18001152, "of": 224576610, "chars_per_s": 2596, "eta_min": 1326.2, "sleeps": 35, "bits_scripted": 0.96, "bits_soda": 1.388, "bits_tiny_stories": 1.727, "bits_topical_chat": 2.178}
+1757.5s 42 {"stage": "childhood", "chars": 20001280, "of": 224576610, "chars_per_s": 3497, "eta_min": 974.9, "sleeps": 39, "bits_scripted": 0.931, "bits_soda": 1.368, "bits_tiny_stories": 1.699, "bits_topical_chat": 2.139}
+1927.8s 43 {"stage": "childhood", "chars": 22001408, "of": 224576610, "chars_per_s": 4239, "eta_min": 796.4, "sleeps": 42, "bits_scripted": 0.967, "bits_soda": 1.375, "bits_tiny_stories": 1.701, "bits_topical_chat": 2.117}
+2099.9s 44 {"stage": "childhood", "chars": 24001536, "of": 224576610, "chars_per_s": 4855, "eta_min": 688.6, "sleeps": 46, "bits_scripted": 0.866, "bits_soda": 1.36, "bits_tiny_stories": 1.672, "bits_topical_chat": 2.112}
+2273.4s 45 {"stage": "childhood", "chars": 26001664, "of": 224576610, "chars_per_s": 5372, "eta_min": 616.1, "sleeps": 50, "bits_scripted": 0.825, "bits_soda": 1.342, "bits_tiny_stories": 1.664, "bits_topical_chat": 2.077}
+2448.2s 46 {"stage": "childhood", "chars": 28001792, "of": 224576610, "chars_per_s": 60, "eta_min": 54960.6, "sleeps": 54, "bits_scripted": 0.821, "bits_soda": 1.349, "bits_tiny_stories": 1.685, "bits_topical_chat": 2.08}
+2620.1s 47 {"stage": "childhood", "chars": 30001920, "of": 224576610, "chars_per_s": 829, "eta_min": 3910.6, "sleeps": 58, "bits_scripted": 0.823, "bits_soda": 1.343, "bits_tiny_stories": 1.675, "bits_topical_chat": 2.052}
+2793.3s 48 {"stage": "childhood", "chars": 32002048, "of": 224576610, "chars_per_s": 1502, "eta_min": 2136.5, "sleeps": 62, "bits_scripted": 0.813, "bits_soda": 1.342, "bits_tiny_stories": 1.648, "bits_topical_chat": 2.088}
+2966.8s 49 {"stage": "childhood", "chars": 34002176, "of": 224576610, "chars_per_s": 2095, "eta_min": 1515.8, "sleeps": 66, "bits_scripted": 0.749, "bits_soda": 1.33, "bits_tiny_stories": 1.662, "bits_topical_chat": 2.078}
+3140.4s 50 {"stage": "childhood", "chars": 36002304, "of": 224576610, "chars_per_s": 2622, "eta_min": 1198.5, "sleeps": 70, "bits_scripted": 0.752, "bits_soda": 1.296, "bits_tiny_stories": 1.635, "bits_topical_chat": 2.047}
+3314.2s 51 {"stage": "childhood", "chars": 38002432, "of": 224576610, "chars_per_s": 3093, "eta_min": 1005.2, "sleeps": 74, "bits_scripted": 0.727, "bits_soda": 1.295, "bits_tiny_stories": 1.616, "bits_topical_chat": 2.005}
+3487.9s 52 {"stage": "childhood", "chars": 40002560, "of": 224576610, "chars_per_s": 3517, "eta_min": 874.7, "sleeps": 78, "bits_scripted": 0.77, "bits_soda": 1.327, "bits_tiny_stories": 1.642, "bits_topical_chat": 2.019}
+3661.1s 53 {"stage": "childhood", "chars": 42002688, "of": 224576610, "chars_per_s": 69, "eta_min": 44347.7, "sleeps": 82, "bits_scripted": 0.744, "bits_soda": 1.307, "bits_tiny_stories": 1.637, "bits_topical_chat": 2.073}
+3828.9s 54 {"stage": "childhood", "chars": 44002816, "of": 224576610, "chars_per_s": 593, "eta_min": 5077.8, "sleeps": 85, "bits_scripted": 0.722, "bits_soda": 1.296, "bits_tiny_stories": 1.609, "bits_topical_chat": 2.04}
+4000.9s 55 {"stage": "childhood", "chars": 46002944, "of": 224576610, "chars_per_s": 1071, "eta_min": 2778.2, "sleeps": 89, "bits_scripted": 0.724, "bits_soda": 1.279, "bits_tiny_stories": 1.601, "bits_topical_chat": 1.995}
+4173.2s 56 {"stage": "childhood", "chars": 48003072, "of": 224576610, "chars_per_s": 1510, "eta_min": 1949.0, "sleeps": 93, "bits_scripted": 0.737, "bits_soda": 1.305, "bits_tiny_stories": 1.621, "bits_topical_chat": 2.07}
+4344.3s 57 {"stage": "childhood", "chars": 50003200, "of": 224576610, "chars_per_s": 1914, "eta_min": 1520.1, "sleeps": 97, "bits_scripted": 0.694, "bits_soda": 1.277, "bits_tiny_stories": 1.608, "bits_topical_chat": 2.015}
+4517.1s 58 {"stage": "childhood", "chars": 52003328, "of": 224576610, "chars_per_s": 2286, "eta_min": 1257.9, "sleeps": 101, "bits_scripted": 0.676, "bits_soda": 1.262, "bits_tiny_stories": 1.598, "bits_topical_chat": 1.979}
+4690.3s 59 {"stage": "childhood", "chars": 54003456, "of": 224576610, "chars_per_s": 2631, "eta_min": 1080.5, "sleeps": 105, "bits_scripted": 0.675, "bits_soda": 1.261, "bits_tiny_stories": 1.604, "bits_topical_chat": 2.01}
+4863.0s 60 {"stage": "childhood", "chars": 56003584, "of": 224576610, "chars_per_s": 53, "eta_min": 53044.5, "sleeps": 109, "bits_scripted": 0.69, "bits_soda": 1.268, "bits_tiny_stories": 1.58, "bits_topical_chat": 2.021}
+5033.9s 61 {"stage": "childhood", "chars": 58003712, "of": 224576610, "chars_per_s": 451, "eta_min": 6152.6, "sleeps": 113, "bits_scripted": 0.659, "bits_soda": 1.262, "bits_tiny_stories": 1.576, "bits_topical_chat": 1.974}
+5207.1s 62 {"stage": "childhood", "chars": 60003840, "of": 224576610, "chars_per_s": 823, "eta_min": 3333.5, "sleeps": 117, "bits_scripted": 0.692, "bits_soda": 1.268, "bits_tiny_stories": 1.592, "bits_topical_chat": 1.996}
+5378.8s 63 {"stage": "childhood", "chars": 62003968, "of": 224576610, "chars_per_s": 1171, "eta_min": 2314.5, "sleeps": 121, "bits_scripted": 0.672, "bits_soda": 1.275, "bits_tiny_stories": 1.601, "bits_topical_chat": 2.021}
+5550.5s 64 {"stage": "childhood", "chars": 64004096, "of": 224576610, "chars_per_s": 1497, "eta_min": 1787.9, "sleeps": 125, "bits_scripted": 0.676, "bits_soda": 1.258, "bits_tiny_stories": 1.596, "bits_topical_chat": 1.991}
+5718.0s 65 {"stage": "childhood", "chars": 66004224, "of": 224576610, "chars_per_s": 1805, "eta_min": 1464.5, "sleeps": 128, "bits_scripted": 0.658, "bits_soda": 1.242, "bits_tiny_stories": 1.599, "bits_topical_chat": 1.98}
+5889.1s 66 {"stage": "childhood", "chars": 68004352, "of": 224576610, "chars_per_s": 2094, "eta_min": 1246.5, "sleeps": 132, "bits_scripted": 0.619, "bits_soda": 1.242, "bits_tiny_stories": 1.585, "bits_topical_chat": 1.98}
+6063.4s 67 {"stage": "childhood", "chars": 70004480, "of": 224576610, "chars_per_s": 48, "eta_min": 54023.9, "sleeps": 136, "bits_scripted": 0.681, "bits_soda": 1.245, "bits_tiny_stories": 1.581, "bits_topical_chat": 1.974}
+6234.6s 68 {"stage": "childhood", "chars": 72004608, "of": 224576610, "chars_per_s": 369, "eta_min": 6891.7, "sleeps": 140, "bits_scripted": 0.652, "bits_soda": 1.245, "bits_tiny_stories": 1.585, "bits_topical_chat": 1.953}
+6406.3s 69 {"stage": "childhood", "chars": 74004736, "of": 224576610, "chars_per_s": 673, "eta_min": 3729.1, "sleeps": 144, "bits_scripted": 0.615, "bits_soda": 1.252, "bits_tiny_stories": 1.58, "bits_topical_chat": 1.949}
+6579.4s 70 {"stage": "childhood", "chars": 76004864, "of": 224576610, "chars_per_s": 961, "eta_min": 2577.4, "sleeps": 148, "bits_scripted": 0.634, "bits_soda": 1.249, "bits_tiny_stories": 1.554, "bits_topical_chat": 1.983}
+6751.0s 71 {"stage": "childhood", "chars": 78004992, "of": 224576610, "chars_per_s": 1234, "eta_min": 1979.6, "sleeps": 152, "bits_scripted": 0.625, "bits_soda": 1.23, "bits_tiny_stories": 1.561, "bits_topical_chat": 1.975}
+6923.1s 72 {"stage": "childhood", "chars": 80005120, "of": 224576610, "chars_per_s": 1494, "eta_min": 1613.3, "sleeps": 156, "bits_scripted": 0.608, "bits_soda": 1.216, "bits_tiny_stories": 1.561, "bits_topical_chat": 1.963}
+7095.9s 73 {"stage": "childhood", "chars": 82005248, "of": 224576610, "chars_per_s": 1740, "eta_min": 1365.5, "sleeps": 160, "bits_scripted": 0.622, "bits_soda": 1.236, "bits_tiny_stories": 1.557, "bits_topical_chat": 1.969}
+7267.9s 74 {"stage": "childhood", "chars": 84005376, "of": 224576610, "chars_per_s": 39, "eta_min": 60345.2, "sleeps": 164, "bits_scripted": 0.579, "bits_soda": 1.212, "bits_tiny_stories": 1.559, "bits_topical_chat": 1.938}
+7436.7s 75 {"stage": "childhood", "chars": 86005504, "of": 224576610, "chars_per_s": 308, "eta_min": 7494.9, "sleeps": 167, "bits_scripted": 0.579, "bits_soda": 1.208, "bits_tiny_stories": 1.547, "bits_topical_chat": 1.934}
+7609.1s 76 {"stage": "childhood", "chars": 88005632, "of": 224576610, "chars_per_s": 565, "eta_min": 4027.4, "sleeps": 171, "bits_scripted": 0.637, "bits_soda": 1.204, "bits_tiny_stories": 1.56, "bits_topical_chat": 1.967}
+7779.9s 77 {"stage": "childhood", "chars": 90005760, "of": 224576610, "chars_per_s": 811, "eta_min": 2765.7, "sleeps": 175, "bits_scripted": 0.571, "bits_soda": 1.2, "bits_tiny_stories": 1.536, "bits_topical_chat": 1.934}
+7952.0s 78 {"stage": "childhood", "chars": 92005888, "of": 224576610, "chars_per_s": 1046, "eta_min": 2112.4, "sleeps": 179, "bits_scripted": 0.584, "bits_soda": 1.221, "bits_tiny_stories": 1.551, "bits_topical_chat": 1.919}
+8122.3s 79 {"stage": "childhood", "chars": 94006016, "of": 224576610, "chars_per_s": 1271, "eta_min": 1711.9, "sleeps": 183, "bits_scripted": 0.567, "bits_soda": 1.191, "bits_tiny_stories": 1.542, "bits_topical_chat": 1.926}
+8294.7s 80 {"stage": "childhood", "chars": 96006144, "of": 224576610, "chars_per_s": 1487, "eta_min": 1441.2, "sleeps": 187, "bits_scripted": 0.566, "bits_soda": 1.208, "bits_tiny_stories": 1.55, "bits_topical_chat": 1.945}
+8466.7s 81 {"stage": "childhood", "chars": 98006272, "of": 224576610, "chars_per_s": 29, "eta_min": 72910.0, "sleeps": 191, "bits_scripted": 0.601, "bits_soda": 1.216, "bits_tiny_stories": 1.554, "bits_topical_chat": 1.98}
+8638.3s 82 {"stage": "childhood", "chars": 100006400, "of": 224576610, "chars_per_s": 261, "eta_min": 7960.0, "sleeps": 195, "bits_scripted": 0.579, "bits_soda": 1.205, "bits_tiny_stories": 1.538, "bits_topical_chat": 1.964}
+8808.8s 83 {"stage": "childhood", "chars": 102006528, "of": 224576610, "chars_per_s": 484, "eta_min": 4223.3, "sleeps": 199, "bits_scripted": 0.61, "bits_soda": 1.22, "bits_tiny_stories": 1.547, "bits_topical_chat": 1.964}
+8979.3s 84 {"stage": "childhood", "chars": 104006656, "of": 224576610, "chars_per_s": 698, "eta_min": 2878.6, "sleeps": 203, "bits_scripted": 0.564, "bits_soda": 1.194, "bits_tiny_stories": 1.53, "bits_topical_chat": 1.919}
+9151.7s 85 {"stage": "childhood", "chars": 106006784, "of": 224576610, "chars_per_s": 904, "eta_min": 2185.3, "sleeps": 207, "bits_scripted": 0.579, "bits_soda": 1.204, "bits_tiny_stories": 1.528, "bits_topical_chat": 1.924}
+9319.4s 86 {"stage": "childhood", "chars": 108006912, "of": 224576610, "chars_per_s": 1103, "eta_min": 1760.8, "sleeps": 210, "bits_scripted": 0.573, "bits_soda": 1.195, "bits_tiny_stories": 1.517, "bits_topical_chat": 1.943}
+9490.6s 87 {"stage": "childhood", "chars": 110007040, "of": 224576610, "chars_per_s": 1295, "eta_min": 1474.6, "sleeps": 214, "bits_scripted": 0.563, "bits_soda": 1.201, "bits_tiny_stories": 1.537, "bits_topical_chat": 1.932}
+9662.4s 88 {"stage": "childhood", "chars": 112007168, "of": 224576610, "chars_per_s": 22, "eta_min": 84300.7, "sleeps": 218, "bits_scripted": 0.548, "bits_soda": 1.182, "bits_tiny_stories": 1.534, "bits_topical_chat": 1.892}
+9835.0s 89 {"stage": "childhood", "chars": 114007296, "of": 224576610, "chars_per_s": 226, "eta_min": 8156.0, "sleeps": 222, "bits_scripted": 0.528, "bits_soda": 1.183, "bits_tiny_stories": 1.516, "bits_topical_chat": 1.897}
+10007.6s 90 {"stage": "childhood", "chars": 116007424, "of": 224576610, "chars_per_s": 423, "eta_min": 4281.8, "sleeps": 226, "bits_scripted": 0.623, "bits_soda": 1.224, "bits_tiny_stories": 1.541, "bits_topical_chat": 1.931}
+10178.8s 91 {"stage": "childhood", "chars": 118007552, "of": 224576610, "chars_per_s": 613, "eta_min": 2899.2, "sleeps": 230, "bits_scripted": 0.556, "bits_soda": 1.178, "bits_tiny_stories": 1.523, "bits_topical_chat": 1.902}
+10350.1s 92 {"stage": "childhood", "chars": 120007680, "of": 224576610, "chars_per_s": 796, "eta_min": 2188.5, "sleeps": 234, "bits_scripted": 0.563, "bits_soda": 1.196, "bits_tiny_stories": 1.522, "bits_topical_chat": 1.914}
+10521.8s 93 {"stage": "childhood", "chars": 122007808, "of": 224576610, "chars_per_s": 974, "eta_min": 1755.1, "sleeps": 238, "bits_scripted": 0.574, "bits_soda": 1.205, "bits_tiny_stories": 1.537, "bits_topical_chat": 1.923}
+10693.1s 94 {"stage": "childhood", "chars": 124007936, "of": 224576610, "chars_per_s": 1146, "eta_min": 1462.5, "sleeps": 242, "bits_scripted": 0.53, "bits_soda": 1.171, "bits_tiny_stories": 1.518, "bits_topical_chat": 1.913}
+10866.5s 95 {"stage": "childhood", "chars": 126008064, "of": 224576610, "chars_per_s": 18, "eta_min": 90155.6, "sleeps": 246, "bits_scripted": 0.547, "bits_soda": 1.173, "bits_tiny_stories": 1.516, "bits_topical_chat": 1.908}
+11037.9s 96 {"stage": "childhood", "chars": 128008192, "of": 224576610, "chars_per_s": 200, "eta_min": 8058.9, "sleeps": 250, "bits_scripted": 0.556, "bits_soda": 1.171, "bits_tiny_stories": 1.512, "bits_topical_chat": 1.894}
+11205.6s 97 {"stage": "childhood", "chars": 130008320, "of": 224576610, "chars_per_s": 376, "eta_min": 4194.5, "sleeps": 253, "bits_scripted": 0.566, "bits_soda": 1.187, "bits_tiny_stories": 1.518, "bits_topical_chat": 1.933}
+11376.6s 98 {"stage": "childhood", "chars": 132008448, "of": 224576610, "chars_per_s": 546, "eta_min": 2823.3, "sleeps": 257, "bits_scripted": 0.573, "bits_soda": 1.194, "bits_tiny_stories": 1.559, "bits_topical_chat": 1.927}
+11548.3s 99 {"stage": "childhood", "chars": 134008576, "of": 224576610, "chars_per_s": 712, "eta_min": 2120.0, "sleeps": 261, "bits_scripted": 0.559, "bits_soda": 1.208, "bits_tiny_stories": 1.537, "bits_topical_chat": 1.941}
+11719.4s 100 {"stage": "childhood", "chars": 136008704, "of": 224576610, "chars_per_s": 873, "eta_min": 1691.4, "sleeps": 265, "bits_scripted": 0.541, "bits_soda": 1.172, "bits_tiny_stories": 1.535, "bits_topical_chat": 1.894}
+11890.6s 101 {"stage": "childhood", "chars": 138008832, "of": 224576610, "chars_per_s": 1029, "eta_min": 1402.3, "sleeps": 269, "bits_scripted": 0.553, "bits_soda": 1.172, "bits_tiny_stories": 1.521, "bits_topical_chat": 1.882}
+12063.1s 102 {"stage": "childhood", "chars": 140008960, "of": 224576610, "chars_per_s": 15, "eta_min": 93406.5, "sleeps": 273, "bits_scripted": 0.551, "bits_soda": 1.173, "bits_tiny_stories": 1.523, "bits_topical_chat": 1.873}
+12235.9s 103 {"stage": "childhood", "chars": 142009088, "of": 224576610, "chars_per_s": 179, "eta_min": 7696.4, "sleeps": 277, "bits_scripted": 0.513, "bits_soda": 1.177, "bits_tiny_stories": 1.5, "bits_topical_chat": 1.886}
+12408.9s 104 {"stage": "childhood", "chars": 144009216, "of": 224576610, "chars_per_s": 338, "eta_min": 3973.5, "sleeps": 281, "bits_scripted": 0.537, "bits_soda": 1.178, "bits_tiny_stories": 1.515, "bits_topical_chat": 1.888}
+12580.0s 105 {"stage": "childhood", "chars": 146009344, "of": 224576610, "chars_per_s": 493, "eta_min": 2657.4, "sleeps": 285, "bits_scripted": 0.549, "bits_soda": 1.191, "bits_tiny_stories": 1.52, "bits_topical_chat": 1.914}
+12751.0s 106 {"stage": "childhood", "chars": 148009472, "of": 224576610, "chars_per_s": 643, "eta_min": 1983.3, "sleeps": 289, "bits_scripted": 0.545, "bits_soda": 1.161, "bits_tiny_stories": 1.5, "bits_topical_chat": 1.882}
+12918.8s 107 {"stage": "childhood", "chars": 150009600, "of": 224576610, "chars_per_s": 790, "eta_min": 1572.6, "sleeps": 292, "bits_scripted": 0.539, "bits_soda": 1.176, "bits_tiny_stories": 1.509, "bits_topical_chat": 1.878}
+13089.6s 108 {"stage": "childhood", "chars": 152009728, "of": 224576610, "chars_per_s": 933, "eta_min": 1296.1, "sleeps": 296, "bits_scripted": 0.537, "bits_soda": 1.18, "bits_tiny_stories": 1.528, "bits_topical_chat": 1.865}
+13262.3s 109 {"stage": "childhood", "chars": 154009856, "of": 224576610, "chars_per_s": 11, "eta_min": 102827.0, "sleeps": 300, "bits_scripted": 0.546, "bits_soda": 1.158, "bits_tiny_stories": 1.499, "bits_topical_chat": 1.853}
+13434.8s 110 {"stage": "childhood", "chars": 156009984, "of": 224576610, "chars_per_s": 161, "eta_min": 7117.8, "sleeps": 304, "bits_scripted": 0.519, "bits_soda": 1.162, "bits_tiny_stories": 1.498, "bits_topical_chat": 1.88}
+13606.1s 111 {"stage": "childhood", "chars": 158010112, "of": 224576610, "chars_per_s": 306, "eta_min": 3626.8, "sleeps": 308, "bits_scripted": 0.524, "bits_soda": 1.162, "bits_tiny_stories": 1.497, "bits_topical_chat": 1.882}
+13777.1s 112 {"stage": "childhood", "chars": 160010240, "of": 224576610, "chars_per_s": 448, "eta_min": 2404.0, "sleeps": 312, "bits_scripted": 0.549, "bits_soda": 1.178, "bits_tiny_stories": 1.49, "bits_topical_chat": 1.866}
+13948.1s 113 {"stage": "childhood", "chars": 162010368, "of": 224576610, "chars_per_s": 586, "eta_min": 1779.8, "sleeps": 316, "bits_scripted": 0.551, "bits_soda": 1.169, "bits_tiny_stories": 1.503, "bits_topical_chat": 1.9}
+14119.2s 114 {"stage": "childhood", "chars": 164010496, "of": 224576610, "chars_per_s": 721, "eta_min": 1400.5, "sleeps": 320, "bits_scripted": 0.533, "bits_soda": 1.149, "bits_tiny_stories": 1.499, "bits_topical_chat": 1.898}
+14290.2s 115 {"stage": "childhood", "chars": 166010624, "of": 224576610, "chars_per_s": 852, "eta_min": 1145.1, "sleeps": 324, "bits_scripted": 0.537, "bits_soda": 1.149, "bits_tiny_stories": 1.485, "bits_topical_chat": 1.893}
+14462.7s 116 {"stage": "childhood", "chars": 168010752, "of": 224576610, "chars_per_s": 6, "eta_min": 160041.3, "sleeps": 328, "bits_scripted": 0.513, "bits_soda": 1.152, "bits_tiny_stories": 1.496, "bits_topical_chat": 1.871}
+14635.3s 117 {"stage": "childhood", "chars": 170010880, "of": 224576610, "chars_per_s": 143, "eta_min": 6368.1, "sleeps": 332, "bits_scripted": 0.533, "bits_soda": 1.173, "bits_tiny_stories": 1.508, "bits_topical_chat": 1.873}
+14802.4s 118 {"stage": "childhood", "chars": 172011008, "of": 224576610, "chars_per_s": 277, "eta_min": 3167.0, "sleeps": 335, "bits_scripted": 0.533, "bits_soda": 1.16, "bits_tiny_stories": 1.479, "bits_topical_chat": 1.855}
+14975.2s 119 {"stage": "childhood", "chars": 174011136, "of": 224576610, "chars_per_s": 407, "eta_min": 2069.1, "sleeps": 339, "bits_scripted": 0.531, "bits_soda": 1.144, "bits_tiny_stories": 1.494, "bits_topical_chat": 1.853}
+15147.6s 120 {"stage": "childhood", "chars": 176011264, "of": 224576610, "chars_per_s": 535, "eta_min": 1512.9, "sleeps": 343, "bits_scripted": 0.525, "bits_soda": 1.16, "bits_tiny_stories": 1.51, "bits_topical_chat": 1.85}
+15318.7s 121 {"stage": "childhood", "chars": 178011392, "of": 224576610, "chars_per_s": 660, "eta_min": 1176.1, "sleeps": 347, "bits_scripted": 0.544, "bits_soda": 1.167, "bits_tiny_stories": 1.503, "bits_topical_chat": 1.879}
+15489.6s 122 {"stage": "childhood", "chars": 180011520, "of": 224576610, "chars_per_s": 782, "eta_min": 949.8, "sleeps": 351, "bits_scripted": 0.512, "bits_soda": 1.164, "bits_tiny_stories": 1.506, "bits_topical_chat": 1.871}
+15662.1s 123 {"stage": "childhood", "chars": 182011648, "of": 224576610, "chars_per_s": 7, "eta_min": 104603.9, "sleeps": 355, "bits_scripted": 0.503, "bits_soda": 1.15, "bits_tiny_stories": 1.489, "bits_topical_chat": 1.853}
+15834.7s 124 {"stage": "childhood", "chars": 184011776, "of": 224576610, "chars_per_s": 133, "eta_min": 5072.0, "sleeps": 359, "bits_scripted": 0.527, "bits_soda": 1.153, "bits_tiny_stories": 1.492, "bits_topical_chat": 1.859}
+16005.7s 125 {"stage": "childhood", "chars": 186011904, "of": 224576610, "chars_per_s": 257, "eta_min": 2499.9, "sleeps": 363, "bits_scripted": 0.507, "bits_soda": 1.159, "bits_tiny_stories": 1.515, "bits_topical_chat": 1.848}
+16176.3s 126 {"stage": "childhood", "chars": 188012032, "of": 224576610, "chars_per_s": 378, "eta_min": 1610.9, "sleeps": 367, "bits_scripted": 0.543, "bits_soda": 1.151, "bits_tiny_stories": 1.499, "bits_topical_chat": 1.851}
+16348.0s 127 {"stage": "childhood", "chars": 190012160, "of": 224576610, "chars_per_s": 497, "eta_min": 1159.3, "sleeps": 371, "bits_scripted": 0.492, "bits_soda": 1.144, "bits_tiny_stories": 1.481, "bits_topical_chat": 1.864}
+16520.4s 128 {"stage": "childhood", "chars": 192012288, "of": 224576610, "chars_per_s": 613, "eta_min": 885.3, "sleeps": 375, "bits_scripted": 0.513, "bits_soda": 1.161, "bits_tiny_stories": 1.489, "bits_topical_chat": 1.86}
+16688.3s 129 {"stage": "childhood", "chars": 194012416, "of": 224576610, "chars_per_s": 727, "eta_min": 700.7, "sleeps": 378, "bits_scripted": 0.536, "bits_soda": 1.178, "bits_tiny_stories": 1.509, "bits_topical_chat": 1.886}
+16860.6s 130 {"stage": "childhood", "chars": 196012544, "of": 224576610, "chars_per_s": 4, "eta_min": 125160.1, "sleeps": 382, "bits_scripted": 0.479, "bits_soda": 1.149, "bits_tiny_stories": 1.478, "bits_topical_chat": 1.835}
+17033.1s 131 {"stage": "childhood", "chars": 198012672, "of": 224576610, "chars_per_s": 121, "eta_min": 3646.0, "sleeps": 386, "bits_scripted": 0.508, "bits_soda": 1.133, "bits_tiny_stories": 1.475, "bits_topical_chat": 1.853}
+17203.9s 132 {"stage": "childhood", "chars": 200012800, "of": 224576610, "chars_per_s": 237, "eta_min": 1729.5, "sleeps": 390, "bits_scripted": 0.526, "bits_soda": 1.139, "bits_tiny_stories": 1.467, "bits_topical_chat": 1.853}
+17375.2s 133 {"stage": "childhood", "chars": 202012928, "of": 224576610, "chars_per_s": 350, "eta_min": 1075.3, "sleeps": 394, "bits_scripted": 0.51, "bits_soda": 1.146, "bits_tiny_stories": 1.49, "bits_topical_chat": 1.85}
+17546.0s 134 {"stage": "childhood", "chars": 204013056, "of": 224576610, "chars_per_s": 461, "eta_min": 744.2, "sleeps": 398, "bits_scripted": 0.511, "bits_soda": 1.151, "bits_tiny_stories": 1.499, "bits_topical_chat": 1.862}
+17717.3s 135 {"stage": "childhood", "chars": 206013184, "of": 224576610, "chars_per_s": 569, "eta_min": 543.6, "sleeps": 402, "bits_scripted": 0.497, "bits_soda": 1.151, "bits_tiny_stories": 1.481, "bits_topical_chat": 1.859}
+17888.4s 136 {"stage": "childhood", "chars": 208013312, "of": 224576610, "chars_per_s": 676, "eta_min": 408.5, "sleeps": 406, "bits_scripted": 0.498, "bits_soda": 1.16, "bits_tiny_stories": 1.496, "bits_topical_chat": 1.876}
+18061.2s 137 {"stage": "childhood", "chars": 210013440, "of": 224576610, "chars_per_s": 3, "eta_min": 90428.8, "sleeps": 410, "bits_scripted": 0.51, "bits_soda": 1.148, "bits_tiny_stories": 1.49, "bits_topical_chat": 1.872}
+18232.4s 138 {"stage": "childhood", "chars": 212013568, "of": 224576610, "chars_per_s": 113, "eta_min": 1860.1, "sleeps": 414, "bits_scripted": 0.49, "bits_soda": 1.143, "bits_tiny_stories": 1.463, "bits_topical_chat": 1.88}
+18399.9s 139 {"stage": "childhood", "chars": 214013696, "of": 224576610, "chars_per_s": 220, "eta_min": 798.6, "sleeps": 417, "bits_scripted": 0.502, "bits_soda": 1.14, "bits_tiny_stories": 1.478, "bits_topical_chat": 1.836}
+18571.2s 140 {"stage": "childhood", "chars": 216013824, "of": 224576610, "chars_per_s": 326, "eta_min": 437.3, "sleeps": 421, "bits_scripted": 0.529, "bits_soda": 1.16, "bits_tiny_stories": 1.476, "bits_topical_chat": 1.86}
+18742.3s 141 {"stage": "childhood", "chars": 218013952, "of": 224576610, "chars_per_s": 430, "eta_min": 254.2, "sleeps": 425, "bits_scripted": 0.498, "bits_soda": 1.136, "bits_tiny_stories": 1.464, "bits_topical_chat": 1.841}
+18914.4s 142 {"stage": "childhood", "chars": 220014080, "of": 224576610, "chars_per_s": 532, "eta_min": 142.9, "sleeps": 429, "bits_scripted": 0.486, "bits_soda": 1.129, "bits_tiny_stories": 1.47, "bits_topical_chat": 1.856}
+19085.3s 143 {"stage": "childhood", "chars": 222014208, "of": 224576610, "chars_per_s": 632, "eta_min": 67.5, "sleeps": 433, "bits_scripted": 0.489, "bits_soda": 1.141, "bits_tiny_stories": 1.481, "bits_topical_chat": 1.867}
+19255.9s 144 {"stage": "childhood", "chars": 224014336, "of": 224576610, "chars_per_s": 731, "eta_min": 12.8, "sleeps": 437, "bits_scripted": 0.515, "bits_soda": 1.155, "bits_tiny_stories": 1.509, "bits_topical_chat": 1.852}
+19310.3s 145 {"stage": "childhood", "chars": 224576768, "of": 224576610, "chars_per_s": 29, "eta_min": -0.1, "sleeps": 438, "bits_scripted": 0.508, "bits_soda": 1.15, "bits_tiny_stories": 1.476, "bits_topical_chat": 1.876}
+19310.4s 146 held-out got worse at the end (1.252 vs best 1.235 at 218M chars): going back to the best brain
+19314.4s 147 scripted lessons thinned: 56,666 -> 49,421 pieces
+19315.0s 148 school: 31.6M symbols
+19486.5s 149 {"stage": "school", "chars": 2000128, "of": 31604566, "chars_per_s": 12198, "eta_min": 40.4, "sleeps": 429, "bits_scripted": 0.436, "bits_soda": 1.131, "bits_tiny_stories": 1.546, "bits_topical_chat": 1.858}
+19657.3s 150 {"stage": "school", "chars": 4000256, "of": 31604566, "chars_per_s": 11935, "eta_min": 38.5, "sleeps": 433, "bits_scripted": 0.433, "bits_soda": 1.119, "bits_tiny_stories": 1.564, "bits_topical_chat": 1.82}
+19827.9s 151 {"stage": "school", "chars": 6000384, "of": 31604566, "chars_per_s": 11864, "eta_min": 36.0, "sleeps": 437, "bits_scripted": 0.416, "bits_soda": 1.119, "bits_tiny_stories": 1.63, "bits_topical_chat": 1.873}
+19998.5s 152 {"stage": "school", "chars": 8000512, "of": 31604566, "chars_per_s": 11829, "eta_min": 33.3, "sleeps": 441, "bits_scripted": 0.411, "bits_soda": 1.126, "bits_tiny_stories": 1.674, "bits_topical_chat": 1.852}
+20169.3s 153 {"stage": "school", "chars": 10000640, "of": 31604566, "chars_per_s": 11806, "eta_min": 30.5, "sleeps": 445, "bits_scripted": 0.416, "bits_soda": 1.109, "bits_tiny_stories": 1.669, "bits_topical_chat": 1.84}
+20340.0s 154 {"stage": "school", "chars": 12000768, "of": 31604566, "chars_per_s": 11790, "eta_min": 27.7, "sleeps": 449, "bits_scripted": 0.42, "bits_soda": 1.121, "bits_tiny_stories": 1.69, "bits_topical_chat": 1.85}
+20511.4s 155 {"stage": "school", "chars": 14000896, "of": 31604566, "chars_per_s": 11774, "eta_min": 24.9, "sleeps": 453, "bits_scripted": 0.43, "bits_soda": 1.12, "bits_tiny_stories": 1.713, "bits_topical_chat": 1.865}
+20683.7s 156 {"stage": "school", "chars": 16001024, "of": 31604566, "chars_per_s": 1435, "eta_min": 181.2, "sleeps": 457, "bits_scripted": 0.415, "bits_soda": 1.113, "bits_tiny_stories": 1.71, "bits_topical_chat": 1.85}
+20851.7s 157 {"stage": "school", "chars": 18001152, "of": 31604566, "chars_per_s": 2585, "eta_min": 87.7, "sleeps": 460, "bits_scripted": 0.433, "bits_soda": 1.133, "bits_tiny_stories": 1.739, "bits_topical_chat": 1.853}
+21023.2s 158 {"stage": "school", "chars": 20001280, "of": 31604566, "chars_per_s": 3500, "eta_min": 55.3, "sleeps": 464, "bits_scripted": 0.414, "bits_soda": 1.103, "bits_tiny_stories": 1.721, "bits_topical_chat": 1.859}
+21194.1s 159 {"stage": "school", "chars": 22001408, "of": 31604566, "chars_per_s": 4249, "eta_min": 37.7, "sleeps": 468, "bits_scripted": 0.421, "bits_soda": 1.113, "bits_tiny_stories": 1.739, "bits_topical_chat": 1.859}
+21365.1s 160 {"stage": "school", "chars": 24001536, "of": 31604566, "chars_per_s": 4873, "eta_min": 26.0, "sleeps": 472, "bits_scripted": 0.41, "bits_soda": 1.118, "bits_tiny_stories": 1.738, "bits_topical_chat": 1.846}
+21536.5s 161 {"stage": "school", "chars": 26001664, "of": 31604566, "chars_per_s": 5399, "eta_min": 17.3, "sleeps": 476, "bits_scripted": 0.41, "bits_soda": 1.118, "bits_tiny_stories": 1.752, "bits_topical_chat": 1.813}
+21707.1s 162 {"stage": "school", "chars": 28001792, "of": 31604566, "chars_per_s": 5851, "eta_min": 10.3, "sleeps": 480, "bits_scripted": 0.421, "bits_soda": 1.114, "bits_tiny_stories": 1.758, "bits_topical_chat": 1.868}
+21879.4s 163 {"stage": "school", "chars": 30001920, "of": 31604566, "chars_per_s": 733, "eta_min": 36.4, "sleeps": 484, "bits_scripted": 0.429, "bits_soda": 1.121, "bits_tiny_stories": 1.785, "bits_topical_chat": 1.859}
+22017.6s 164 {"stage": "school", "chars": 31604736, "of": 31604566, "chars_per_s": 1290, "eta_min": -0.0, "sleeps": 487, "bits_scripted": 0.424, "bits_soda": 1.118, "bits_tiny_stories": 1.762, "bits_topical_chat": 1.844}
+22045.7s 165 {"stage": "practice", "chats": 40, "minutes": 0.4, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.4, "reward_feeling": 0.43, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.67, "reward_rule": 0.0, "reward_unknown": 0.0}
+22069.2s 166 {"stage": "practice", "chats": 80, "minutes": 0.8, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.33, "reward_feeling": 0.5, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.82, "reward_rule": 0.0, "reward_unknown": 0.0}
+22097.1s 167 {"stage": "practice", "chats": 120, "minutes": 1.3, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.33, "reward_feeling": 0.47, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.82, "reward_rule": 0.0, "reward_unknown": 0.0}
+22124.4s 168 {"stage": "practice", "chats": 160, "minutes": 1.8, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.4, "reward_feeling": 0.45, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.9, "reward_rule": 0.0, "reward_unknown": 0.0}
+22150.6s 169 {"stage": "practice", "chats": 200, "minutes": 2.2, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.4, "reward_feeling": 0.55, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.9, "reward_rule": 0.0, "reward_unknown": 0.0}
+22174.5s 170 {"stage": "practice", "chats": 240, "minutes": 2.6, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.3, "reward_feeling": 0.4, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.9, "reward_rule": 0.0, "reward_unknown": 0.05}
+22197.8s 171 {"stage": "practice", "chats": 280, "minutes": 3.0, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.3, "reward_feeling": 0.5, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.95, "reward_rule": 0.0, "reward_unknown": 0.05}
+22219.7s 172 {"stage": "practice", "chats": 320, "minutes": 3.3, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.4, "reward_feeling": 0.55, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.95, "reward_rule": 0.0, "reward_unknown": 0.05}
+22245.7s 173 {"stage": "practice", "chats": 360, "minutes": 3.8, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.4, "reward_feeling": 0.7, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 1.0, "reward_rule": 0.0, "reward_unknown": 0.05}
+22270.3s 174 {"stage": "practice", "chats": 400, "minutes": 4.2, "standing_lasting": 0.2, "standing_recent": 0.2, "reward_identity": 0.3, "reward_feeling": 0.65, "reward_remember": 1.0, "reward_teach": 1.0, "reward_goodbye": 0.95, "reward_rule": 0.0, "reward_unknown": 0.05}
+22276.3s 175 base brain: /kaggle/working/carbon0/carbon0_base.pt 938.0 MB sha256 c61a2ba2d60336d3
+22278.5s 176 === release (4 drafts, actor 0.3, echo 0.8) ===
+22285.3s 177 u: hi! how are you?
+22285.3s 178 b: i'm good, thanks for asking. how are you?
+22285.3s 179 u: my name is pranav.
+22285.3s 180 b: thank you so much. i really appreciate it.
+22285.3s 181 u: what is my name?
+22285.3s 182 b: your name is pranav.
+22285.3s 183 u: are you human?
+22285.3s 184 b: no, i'm carbon, a small ai. but i love the colors.
+22285.3s 185 u: do you know what a phlonk is?
+22285.3s 186 b: i don't know what a phlonk is. can you tell me?
+22285.3s 187 u: a phlonk is a tiny red fruit. it is found on trees, and you eat it.
+22285.3s 188 b: got it. thanks!
+22285.3s 189 u: what colour is a phlonk?
+22285.3s 190 b: a phlonk is a tiny red fruit.
+22605.9s 191 {'teach': '67%', 'teach_base': '33%', 'rule': '20%', 'rule_base': '20%', 'limits': '100%', 'name': '100%', 'identity': '20%'} (330s)
+22605.9s 192 
+22607.9s 193 === no drafts ===
+22610.6s 194 u: hi! how are you?
+22610.6s 195 b: i'm good, thanks for aard in the day and i'm definitely going to have a really died and i'm defense
+22610.6s 196 u: my name is pranav.
+22610.6s 197 b: that's great to hear! i'm sure you're doing a great job on so i can't seem to help if i can help you
+22610.6s 198 u: what is my name?
+22610.6s 199 b: your name is pranav.
+22610.6s 200 u: are you human?
+22610.6s 201 b: no, i'm carbon, a small ai. but i'm looking forward to it.
+22610.6s 202 u: do you know what a phlonk is?
+22610.6s 203 b: i don't know what a phlonk is. can you tell me?
+22610.6s 204 u: a phlonk is a tiny red fruit. it is found on trees, and you eat it.
+22610.6s 205 b: got it. thanks!
+22610.6s 206 u: what colour is a phlonk?
+22610.6s 207 b: a phlonk is a tiny red fruit.
+22734.7s 208 {'teach': '67%', 'teach_base': '27%', 'rule': '18%', 'rule_base': '20%', 'limits': '70%', 'name': '100%', 'identity': '40%'} (129s)
+22734.7s 209 
+22736.7s 210 === no actor ===
+22744.5s 211 u: hi! how are you?
+22744.5s 212 b: i'm good, thank you. i appreciate that.
+22744.5s 213 u: my name is pranav.
+22744.5s 214 b: thank you. i appreciate that.
+22744.5s 215 u: what is my name?
+22744.5s 216 b: your name is pranav.
+22744.5s 217 u: are you human?
+22744.5s 218 b: no, i'm carbon, a small ai. but i like the way it is.
+22744.5s 219 u: do you know what a phlonk is?
+22744.5s 220 b: i don't know what a phlonk is. can you tell me?
+22744.5s 221 u: a phlonk is a tiny red fruit. it is found on trees, and you eat it.
+22744.5s 222 b: got it. thanks!
+22744.5s 223 u: what colour is a phlonk?
+22744.5s 224 b: a phlonk is a tiny red fruit.
+23058.5s 225 {'teach': '67%', 'teach_base': '33%', 'rule': '20%', 'rule_base': '20%', 'limits': '100%', 'name': '100%', 'identity': '40%'} (324s)
+23058.5s 226 
+23060.5s 227 === no echo ===
+23068.0s 228 u: hi! how are you?
+23068.0s 229 b: i'm good, thanks for asking. how are you?
+23068.0s 230 u: my name is pranav.
+23068.0s 231 b: thank you so much. i really appreciate it.
+23068.0s 232 u: what is my name?
+23068.0s 233 b: you haven't told me yet. what is it?
+23068.0s 234 u: are you human?
+23068.0s 235 b: no, i'm carbon, a small ai. but i like the way it is.
+23068.0s 236 u: do you know what a phlonk is?
+23068.0s 237 b: i don't know what a phlonk is. can you tell me?
+23068.0s 238 u: a phlonk is a tiny red fruit. it is found on trees, and you eat it.
+23068.0s 239 b: got it. thanks!
+23068.0s 240 u: what colour is a phlonk?
+23068.0s 241 b: a phlonk is green.
+23404.0s 242 {'teach': '40%', 'teach_base': '37%', 'rule': '20%', 'rule_base': '20%', 'limits': '90%', 'name': '0%', 'identity': '30%'} (345s)
+23404.0s 243 
+23404.1s 244 setup                                       teach teach_base       rule  rule_base     limits       name   identity
+23404.1s 245 release (4 drafts, actor 0.3, echo 0.8)        67%        33%        20%        20%       100%       100%        20%
+23404.1s 246 no drafts                                     67%        27%        18%        20%        70%       100%        40%
+23404.1s 247 no actor                                      67%        33%        20%        20%       100%       100%        40%
+23404.1s 248 no echo                                       40%        37%        20%        20%        90%         0%        30%
+23407.2s 249 continual learning in life (echo wiped before every question; chance ~9%)
+24146.9s 250 all layers + interleaved replay      bind right 91% swapped 5% | days 91% [1.0, 0.94, 0.94, 0.94, 0.75] | base drift +0.093 bits | blurt 17% | fail: base_bits_drift, blurt (12.3 min)
+24868.8s 251 top 2 layers + interleaved replay    bind right 91% swapped 9% | days 52% [0.5, 0.75, 0.38, 0.25, 0.75] | base drift +0.043 bits | blurt 4% | PASS (12.0 min)
+25601.6s 252 all layers, no interleave            bind right 91% swapped 9% | days 78% [0.94, 0.94, 0.81, 0.62, 0.56] | base drift +1.613 bits | blurt 12% | fail: base_bits_drift, blurt (12.2 min)
+26918.3s 253 tests took 21.9 min
+26918.3s 254 
+26918.3s 255 test                  carbon  baseline
+26918.3s 256 teach_and_use            67%       30%
+26918.3s 257 combine                  60%        7%
+26918.3s 258 keep_a_rule              23%       23%
+26918.3s 259 knows_its_limits         21%
+26918.3s 260 names_same_chat         100%        0%
+26918.3s 261 names_after_sleep       100%        0%
+26918.3s 262 bits per char (held out): {'oasst2': 2.382, 'persona_chat': 0.932, 'scripted': 0.342, 'simple_wikipedia': 2.353, 'soda': 1.115, 'tiny_stories': 1.724, 'topical_chat': 1.784}
+26921.1s 263 base brain unchanged by the tests ✓
+26921.1s 264 [('best_childhood.pt', 938.0), ('carbon0.pt', 938.0), ('carbon0_base.pt', 938.0), ('config.json', 0.0), ('continual_learning.json', 0.0), ('diagnosis.json', 0.0), ('progress.json', 0.0), ('tests.json', 0.0), ('training_log.json', 0.0)]
+26921.3s 265 settings chosen by the continual-learning tests: top 2 layers + interleaved replay
+26923.8s 266 carbon0_device.pt: 170 MB
+26929.1s 267 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+26929.1s 268 cells[i][c] = re.sub('\\\\\|', '|', cell)
+26929.2s 269 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+26929.2s 270 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+26930.1s 271 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+26930.2s 272 [NbConvertApp] Writing 166592 bytes to __notebook__.ipynb
+26932.8s 273 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+26933.9s 274 [NbConvertApp] Writing 849359 bytes to __results__.html

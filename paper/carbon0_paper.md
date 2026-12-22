@@ -1,0 +1,227 @@
+# Carbon 0: A Backprop-Free Language Model That Learns New Facts in Sleep
+
+**Vihaan Agrawal**, UnikAI Lab (Nucleus AI)
+Draft, December 2026
+
+## Abstract
+
+Language models learn in a training run and are then frozen; what they appear to remember about a user is held in
+the prompt or in an external store, not in their weights. We present Carbon 0, a 25M-forward-synapse conversational
+model built on the BIB-3 brain architecture and trained entirely with local learning rules, without
+backpropagation at any stage. After pretraining, Carbon 0's base is frozen and each user receives a small, bounded
+personal layer that is updated only during sleep, by replaying the day's stored moments mixed with general
+conversation. With all hand-written memory rules disabled, Carbon 0 is told a made-up fact three times, sleeps
+once, and, in a new conversation, states the fact in its own words in 69% of 48 questions (control: 4%) and ranks
+it first among 11 options in 92% (control: 8%). Disabling stored moments after sleep leaves recall largely intact
+(7/12 vs 8/12), while disabling the personal layer removes it (1/12), so the recall is carried by the weights. One
+night of learning costs 37.5 s and 2.8 MB of extra memory on four CPU threads, against 128.3 s and 1.55 GB for
+nightly fine-tuning of a same-size Transformer, and damages general dialogue less (+0.024 vs +0.044 bits per
+character). Carbon 0 keeps facts less well over weeks (about 22% vs 70% at 40 days), needs repetition, and its
+language is weaker (1.118 vs 0.808 bits per character). Learning during conversation without sleep changes the
+weights but yields no recall and damages the model. We release the model, code, notebooks and all logs.
+
+## 1. Introduction
+
+Continual learning after pretraining, without forgetting what the model already knows, remains open for language
+models. Deployed systems simulate memory with long contexts or retrieval; the weights do not change. Fine-tuning
+does change them, but needs backpropagation, optimiser state and memory far beyond a phone, and risks damaging the
+base model.
+
+Brains take a different route: experience is stored quickly in the hippocampus and consolidated into cortex during
+sleep, using local synaptic changes. Carbon 0 asks whether a language model built on that plan, and trained only
+with local rules, can talk, and then learn new facts after pretraining, in its weights, cheaply.
+
+Our contributions:
+1. A conversational language model trained end to end with local learning rules (no backpropagation), on about
+   232M characters, in about 7.5 hours on one free cloud GPU.
+2. A per-user life after pretraining: frozen base, bounded personal layer, hippocampal memory, nightly sleep.
+3. Evidence that sleep writes new facts into the weights well enough for the model to state them in its own words
+   in a new conversation, with all hand-written memory rules disabled, plus a source check that separates weights
+   from stored memory.
+4. A comparison with a same-size Transformer on retention, damage and cost, and a negative result for learning
+   during conversation without sleep.
+5. A public account of where the model fails, including an earlier overstatement of our own results (Section 6.4).
+
+## 2. Related work
+
+**Language models without backpropagation.** Direct feedback alignment trained Transformers on WikiText-103, with
+parts still trained by backpropagation ([Launay 2020](https://doi.org/10.48550/arXiv.2006.12878)). Time-local
+predictive learning reached small-scale language modelling ([Gordon 2019](https://doi.org/10.48550/arXiv.1912.01116)).
+The closest work is CMP, a 6.4M-parameter local-learning byte-level model trained on 15 domains in sequence with
+much less forgetting than a Transformer, at a large cost in modelling quality and without dialogue
+([Atmuri 2026](https://doi.org/10.48550/arXiv.2607.26523)). Carbon 0 differs in holding conversations, in learning
+individual facts after pretraining, and in consolidating them through sleep.
+
+**Sleep and consolidation.** Sleep-like replay with Hebbian plasticity reduces forgetting in image classifiers
+([Tadros 2022](https://doi.org/10.1038/s41467-022-34938-7)). Complementary learning systems theory describes fast
+hippocampal storage and slow cortical consolidation ([Kumaran 2016](https://doi.org/10.1016/j.tics.2016.05.004)).
+Replay can explain much of the benefit reported for such systems
+([Valencia Niño 2026](https://doi.org/10.3390/analytics5040053)); Carbon 0 also relies on replay, and we report it
+as part of the method.
+
+**Fast weights in language models.** The Dragon Hatchling uses Hebbian updates as working memory during inference,
+but its parameters are trained by backpropagation and it leaves moving that memory into long-term weights to future
+work ([Kosowski 2025](https://doi.org/10.48550/arXiv.2509.26507)). Open chat models with hippocampus-and-sleep
+designs exist, trained by gradients
+([gary-neuron-chat](https://huggingface.co/gary23w/gary-neuron-chat)).
+
+## 3. Model
+
+Carbon 0 uses the following parts of the BIB-3 brain architecture.
+
+- **Cortex.** Six layers of 2048 rate neurons running in continuous time, one character per step. Each layer learns
+  from a local error; errors are carried downward by a separate set of learned feedback synapses, not by the
+  transpose of the forward weights, and no gradient is propagated. Per-neuron gains adapt locally. Read-outs
+  predict the next symbol (forecast), choose actions (actor) and estimate value (critic).
+- **Letter and word memory.** A fading sum of fixed random codes for recent 3- and 4-letter groups (256 dimensions,
+  decay 0.85), and a memory of the last 8 words in separate slots (512 dimensions, decay 0.9). These let the cortex
+  bind a word to what is said about it.
+- **Hippocampus.** Stores (state, next symbol) pairs as moments; recalled moments act as a memory voice that can be
+  mixed into speech, weighted by a learned standing and by familiarity.
+- **Sleep.** Replays stored moments as dreams, interleaved with general conversation, and applies the cortex's local
+  learning rule to the personal layer. Moments carry an importance weight (raised for repeated facts).
+- **Dopamine.** An actor-critic used in a practice stage.
+
+**Size.** 25.27M forward synapses; 47.67M including feedback and fixed connections. Alphabet of 49 symbols.
+
+**Personal layer.** After pretraining, the base is frozen (checked by hash). Each user's Carbon adds a personal
+layer on the top two cortical layers and the read-outs. Its size is capped at 15% of the base layer's norm; when an update exceeds
+the cap, the whole personal layer is scaled back down.
+
+## 4. Training
+
+**Data.** About 232M characters: dialogue (about 65%: Topical-Chat, OASST2, SODA, Synthetic-Persona-Chat), simple
+text (about 30%: Simple English Wikipedia, TinyStories) and lessons written for Carbon 0 (about 5%). All sources
+allow commercial use. 1% of each source is held out.
+
+**Life stages.** Childhood: next-symbol prediction on the corpus with local rules. School: lessons on facts, names,
+questions and saying "I don't know". Practice: reward learning in conversation (it did not measurably help, see
+Section 6). The result is frozen as the base. All stages took about 7.5 hours on one Kaggle GPU.
+
+## 5. Evaluation
+
+All facts use made-up words (for example "a thwespo is green"), so the model cannot know them in advance.
+
+- **Multiple choice.** The correct value is scored against 10 alternatives by the forecast alone (the model's own
+  next-symbol probabilities, no memory voice); chance is about 9%.
+- **Own words.** The model answers freely; a reply counts if it contains the correct value and not the other value
+  told that day.
+- **Damage.** Change in bits per character on held-out SODA dialogue, with the user's personal layer in place.
+- **Memory rules off.** The shipped chat contains hand-written rules (Section 6.4). For all own-words results they
+  are disabled: no sentence lookup in the saved chat, no letter copying, no forced "I don't know".
+- **Comparison.** A character-level GPT-style Transformer (d=576, 6 layers, 8 heads, context 256, 24.14M parameters,
+  AdamW) trained on the same data. Its "night" is 40 fine-tuning steps on the user's text with 50% general replay.
+
+## 6. Results
+
+### 6.1 New facts learned in sleep, recalled in its own words
+
+Each of 48 facts was told 3 times among 4 lines of other conversation; then one night's sleep (160 dreams); then
+questions in a new conversation, memory rules off.
+
+| condition | own words | multiple choice | damage |
+|---|---|---|---|
+| no learning (control) | 4% | 8% | +0.000 |
+| one night's sleep | **69%** | **92%** | +0.051 |
+
+**Source check** (12 questions). After sleep we asked each question three ways: as is (8/12 right); with stored
+moments switched off, so only weights remain (7/12); and with the personal layer reset, so only stored moments
+remain (1/12). Recall is carried by what sleep wrote into the weights.
+
+Most own-words errors gave the colour of the other thing told the same day ("what colour is a thwilbo?" -> "a
+xlundo is white."), a binding error rather than a failure to recall.
+
+### 6.2 Retention and comparison
+
+Chat and saved text wiped before asking; multiple choice.
+
+| test | Carbon 0 | Transformer |
+|---|---|---|
+| colour, right / swapped | 98 / 2% | 95 / 5% |
+| name | 83% | 100% |
+| likes | 97% | 100% |
+| event | 67% | 100% |
+| facts over 5 days | 75% | 96% |
+| facts over 15 days | 42% | not measured |
+| 40 days, kept by age 0-9 / 10-19 / 20-29 / 30-39 days | 17.5 / 15 / 32.5 / 25% | 60 / 70 / 72.5 / 70% |
+| damage, 5 / 40 days | +0.024 / +0.030 | +0.044 / +0.052 |
+| one night, 4 CPU threads | 37.5 s, 2.8 MB | 128.3 s, 1550.8 MB |
+
+A Transformer fine-tuning only its top two layers damaged general dialogue about as little as Carbon 0 (+0.022);
+without replay it damaged more (+0.083) and kept less (84% over 5 days).
+
+**Why Carbon 0 fades.** The personal layer reached its cap within about five days. From then on every night's
+update forces a scale-down of the whole layer, which weakens all stored facts together; in a 14-day check, facts
+from the first and second week were recalled equally (6/14 each). Fading is therefore a capacity effect of the cap,
+not a model-size effect, and a per-neuron cap is a direct fix we have not yet tested.
+
+### 6.3 Learning during conversation, without sleep
+
+With memory rules off, we let the personal layer learn from each heard symbol during the conversation.
+
+| learning rate | own words | multiple choice | damage |
+|---|---|---|---|
+| 0 (control) | 4% | 8% | +0.000 |
+| 1e-5 | 6% | 46% | +0.087 |
+| 3e-5 | 4% | 54% | +0.172 |
+| 1e-4 | 4% | 54% | +0.465 |
+| 3e-4 | 2% | 35% | +1.315 |
+| 1e-3 | 0% | 25% | +6.962 |
+
+The weights do change (multiple choice well above chance), but own-words recall stays at control level and every
+rate damages general dialogue beyond our +0.05-bit limit. In Carbon 0, consolidation needs sleep.
+
+### 6.4 Hand-written rules, and a correction
+
+The shipped chat program contains rules that are not learning: a recall rule that finds the user's words in the
+saved chat and repeats the sentence with pronouns flipped; letter-by-letter copying of new words; fixed answers
+about identity; and "I don't know yet" for unmatched personal questions. In our own earlier evaluation, an
+in-conversation recall score of 100% came from the recall rule, and we initially read it as learning. With the
+rules off and no learning, the same test scores 4%. We report this because the rules are useful in a product and
+misleading in a measurement. Every own-words result in this paper is measured with them off, and the released
+program has a `--pure` switch that disables them.
+
+### 6.5 Language
+
+On held-out SODA dialogue, Carbon 0 reaches 1.118 bits per character and the Transformer 0.808. Carbon 0's replies
+are short and often wander, especially immediately after being told a fact.
+
+## 7. Limitations
+
+- **Repetition.** Facts were told 3 times. In an earlier test with facts told once (several kinds of fact, 24
+  questions), own-words recall after sleep was 4%. How recall grows with repetition is not yet measured.
+- **Scope.** Own-words recall was tested on one kind of fact (colours of made-up things); names, likes and events
+  only by multiple choice.
+- **Damage** in the own-words test sat at our limit (+0.051 bits per night).
+- **Retention** over weeks is well below the Transformer's.
+- **Evidence.** One training seed; the comparison is a Transformer rather than Carbon's own network trained with
+  backprop; the Transformer was not tested in its own words; costs were measured on a cloud CPU, not a phone.
+- **Practice** (reward learning) did not measurably help in this version.
+
+## 8. Conclusion
+
+Carbon 0 shows that a language model trained without backpropagation can, after pretraining, learn new facts into
+its weights during sleep and state them in its own words in a later conversation, at a small fraction of the
+memory cost of fine-tuning. It also shows where this approach currently stops: it needs repetition, binds facts
+told together imperfectly, fades over weeks because of its capacity cap, and cannot consolidate without sleep. Our
+next model targets single-exposure learning and retention.
+
+## Reproducibility
+
+Model weights, chat program, Kaggle notebooks for data, training and every evaluation, and all run logs are
+released. Evaluation seeds are fixed in the notebooks.
+
+## References
+
+- Atmuri 2026. CMP. arXiv. https://doi.org/10.48550/arXiv.2607.26523
+- Gordon 2019. https://doi.org/10.48550/arXiv.1912.01116
+- Kosowski 2025. The Dragon Hatchling. https://doi.org/10.48550/arXiv.2509.26507
+- Kumaran 2016. Trends in Cognitive Sciences. https://doi.org/10.1016/j.tics.2016.05.004
+- Launay 2020. Direct feedback alignment scales to modern deep learning tasks. https://doi.org/10.48550/arXiv.2006.12878
+- Tadros 2022. Nature Communications. https://doi.org/10.1038/s41467-022-34938-7
+- Valencia Niño 2026. Analytics. https://doi.org/10.3390/analytics5040053
+- gary-neuron-chat. Hugging Face model card. https://huggingface.co/gary23w/gary-neuron-chat
+- BIB-3 brain architecture. https://github.com/tgakathunderr/BIB-3
+
+*Before submission: complete each reference's title and authors from its record, and re-check numbers quoted from
+other papers against their full text.*
