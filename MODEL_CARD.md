@@ -20,8 +20,9 @@ datasets:
 
 # Carbon 0
 
-**Carbon 0** is a small conversational language model from UnikAI Lab, built on the
-**BIB-3 brain architecture**. It is trained entirely with local learning rules: no backpropagation at any
+**A language model that keeps learning after it's deployed: it sleeps, replays what you told it that day, and updates its own weights, with no backpropagation.**
+
+Carbon 0 is a small continual learning model from UnikAI Lab, built on the **BIB-3 brain architecture**. It is trained entirely with local learning rules: no backpropagation at any
 stage. After pretraining, its base is frozen and each user gets a small personal layer that learns new facts
 **while Carbon sleeps**.
 
@@ -33,7 +34,7 @@ Carbon 0 is a research release. It is small, its language is rough, and the limi
 
 ## Why it matters
 
-Most chatbots are frozen after training: what they seem to remember about you is text saved next to the model and
+Normally a model's weights are fixed once it ships, and what a chatbot remembers about you is text saved next to it and
 read back in. Carbon 0 tests another way, where the model itself changes a little each night, cheaply.
 
 | What changed | Measured |

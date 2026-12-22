@@ -1,7 +1,8 @@
 # Carbon 0
 
-**A backprop-free language model that learns new facts in sleep.**
-UnikAI Lab. Built on the [BIB-3 brain architecture](https://github.com/tgakathunderr/BIB-3).
+**A language model that keeps learning after it's deployed: it sleeps, replays what you told it that day, and updates its own weights, with no backpropagation.**
+
+Made by UnikAI Lab. Built on the [BIB-3 brain architecture](https://github.com/tgakathunderr/BIB-3).
 
 Carbon 0 is trained with local learning rules only: no backpropagation at any stage. After pretraining its base is
 frozen; each user gets a small personal layer that learns during sleep. With every hand-written memory rule
@@ -20,7 +21,7 @@ This answer is from the [test log](results/logs/12-22d_learning_while_chatting.t
 
 ## Why it matters
 
-Most chatbots are frozen after training: what they seem to remember about you is text saved next to the model and
+Normally a model's weights are fixed once it ships, and what a chatbot remembers about you is text saved next to it and
 read back in. Carbon 0 tests another way, where the model itself changes a little each night, cheaply.
 
 | What changed | Measured |
