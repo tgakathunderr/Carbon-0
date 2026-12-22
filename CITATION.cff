@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Agrawal
     given-names: Vihaan
-    affiliation: "UnikAI Lab (Nucleus AI)"
+    affiliation: "UnikAI Lab"
 date-released: 2026-12-22
 version: "1.0 (v10 weights)"
 license: Apache-2.0

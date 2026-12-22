@@ -20,8 +20,8 @@ datasets:
 
 # Carbon 0
 
-**Carbon 0** is a small conversational language model from UnikAI Lab (Nucleus AI), and the first model built on
-the **BIB-3 brain architecture**. It is trained entirely with local learning rules: no backpropagation at any
+**Carbon 0** is a small conversational language model from UnikAI Lab, built on the
+**BIB-3 brain architecture**. It is trained entirely with local learning rules: no backpropagation at any
 stage. After pretraining, its base is frozen and each user gets a small personal layer that learns new facts
 **while Carbon sleeps**.
 
@@ -35,7 +35,7 @@ Carbon 0 is a research release. It is small, its language is rough, and the limi
 
 | | |
 |---|---|
-| Developer | UnikAI Lab (Nucleus AI), Vihaan Agrawal |
+| Developer | UnikAI Lab, Vihaan Agrawal |
 | Architecture | BIB-3 brain architecture: local-credit cortex, hippocampus, sleep, memory voices |
 | Size | 6 layers x 2048 neurons; 25.27M forward synapses, 47.67M in total (with feedback) |
 | Input / output | English text, one character at a time (49 symbols) |

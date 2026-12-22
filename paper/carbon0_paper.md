@@ -1,6 +1,6 @@
 # Carbon 0: A Backprop-Free Language Model That Learns New Facts in Sleep
 
-**Vihaan Agrawal**, UnikAI Lab (Nucleus AI)
+**Vihaan Agrawal**, UnikAI Lab
 Draft, December 2026
 
 ## Abstract

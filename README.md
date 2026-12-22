@@ -1,7 +1,7 @@
 # Carbon 0
 
 **A backprop-free language model that learns new facts in sleep.**
-UnikAI Lab (Nucleus AI). Built on the [BIB-3 brain architecture](https://github.com/tgakathunderr/BIB-3).
+UnikAI Lab. Built on the [BIB-3 brain architecture](https://github.com/tgakathunderr/BIB-3).
 
 Carbon 0 is trained with local learning rules only: no backpropagation at any stage. After pretraining its base is
 frozen; each user gets a small personal layer that learns during sleep. With every hand-written memory rule

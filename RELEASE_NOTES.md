@@ -1,8 +1,8 @@
 # Carbon 0 v1.0: release notes
-22 December 2026 · UnikAI Lab (Nucleus AI)
+22 December 2026 · UnikAI Lab
 
 ## What it is
-The first language model on the BIB-3 brain architecture. Trained with local rules only, no backpropagation.
+A language model built on the BIB-3 brain architecture. Trained with local rules only, no backpropagation.
 After pretraining the base is frozen; each user's Carbon learns new facts during sleep.
 
 ## Files
