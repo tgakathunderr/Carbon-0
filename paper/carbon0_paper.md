@@ -14,8 +14,9 @@ conversation. With all hand-written memory rules disabled, Carbon 0 is told a ma
 once, and, in a new conversation, states the fact in its own words in 69% of 48 questions over four kinds of fact (control: 4%) and ranks
 it first among 11 options in 92% (control: 8%). Disabling stored moments after sleep leaves recall largely intact
 (7/12 vs 8/12), while disabling the personal layer removes it (1/12), which points to the weights as the source. One
-night of learning costs 37.5 s and 2.8 MB of extra memory on four CPU threads, against 128.3 s and 1.55 GB for
-nightly fine-tuning of all layers of a same-size Transformer, and damages general dialogue less (+0.024 vs +0.044 bits
+night of learning takes 37.5 s on four CPU threads, against 128.3 s for nightly fine-tuning of all layers of a same-size
+Transformer. In a separate retest it needs 201 MB of extra memory, against 1,609 MB for all layers and 642 MB for the top
+two (171 MB when those are fed one window at a time). It damages general dialogue less (+0.024 vs +0.044 bits
 per character; +0.022 when the Transformer fine-tunes only its top two layers). Carbon 0 keeps facts less well over weeks (about 22% vs 70% at 40 days), needs repetition, and its
 language is weaker (1.118 vs 0.808 bits per character). Learning during conversation without sleep changes the
 weights but yields no usable recall and damages the model. We release the model, code, notebooks and the logs of the
@@ -30,7 +31,7 @@ base model.
 
 Brains take a different route: experience is stored quickly in the hippocampus and consolidated into cortex during
 sleep, using local synaptic changes. Carbon 0 asks whether a language model built on that plan, and trained only
-with local rules, can talk, and then learn new facts after pretraining, in its weights, cheaply.
+with local rules, can talk, and then learn new facts after pretraining, in its weights, on a CPU.
 
 Our contributions:
 1. A conversational language model trained end to end with local learning rules (no backpropagation), on about
@@ -165,10 +166,29 @@ Chat and saved text wiped before asking; multiple choice.
 | facts over 15 days (60 questions) | 42% | not measured |
 | 40 days, kept by age 0-9 / 10-19 / 20-29 / 30-39 days | 17.5 / 15 / 32.5 / 25% | 60 / 70 / 72.5 / 70% |
 | damage, 5 / 40 days | +0.024 / +0.030 | +0.044 / +0.052 |
-| one night, 4 CPU threads | 37.5 s, 2.8 MB | 128.3 s, 1550.8 MB |
+| one night, 4 cloud CPU threads | 37.5 s | 128.3 s |
+| extra memory for one night (retest) | 201 MB | 1,609 MB |
 
 A Transformer fine-tuning only its top two layers damaged general dialogue about as little as Carbon 0 (+0.022);
 without replay it damaged more (+0.083) and kept less (84% over 5 days).
+
+**What a night costs.** We measured memory again with each model alone in its own process, on 4 threads of a laptop CPU, one
+night each (`src/night_cost.py`):
+
+| one night | extra memory | time |
+|---|---|---|
+| Carbon 0 | 201 MB | 77 s |
+| Transformer, top two layers | 642 MB | 171 s |
+| Transformer, all layers | 1,609 MB | 316 s |
+| Transformer, top two layers, one window at a time | 171 MB | 189 s |
+
+Carbon 0 needs about 8 times less extra memory than all-layer fine-tuning and about 3 times less than fine-tuning the top two
+layers with the same batches. Adding up the gradients one window at a time gives the same updates in slightly less memory
+than Carbon 0, so low memory is not an advantage over every form of fine-tuning.
+
+*Correction, 23 December 2026.* Earlier versions of this paper reported 2.8 MB for Carbon 0 and a 550-fold difference. That
+test ran every model in one process and counted only the growth of that process, which missed most of the memory Carbon 0
+used. The times and recall results are not affected.
 
 The memory figures are extra memory used during the night. They leave out Carbon's personal layer, which is allocated when a
 user is created (about 186 MB in the released code, which reserves space for every layer), and the Transformer's own weights
@@ -222,14 +242,14 @@ are short and often wander, especially immediately after being told a fact.
 - **Damage** in the own-words test was just over our 0.05 limit (+0.051 bits per night).
 - **Retention** over weeks is well below the Transformer's.
 - **Evidence.** One training seed; the comparison is a Transformer rather than Carbon's own network trained with
-  backprop; the Transformer's own-words test used facts told once, not 3 times; costs were measured on a cloud CPU, not a phone.
+  backprop; the Transformer's own-words test used facts told once, not 3 times; costs were measured on a cloud CPU and a laptop, not a phone.
 - **Practice** (reward learning) did not measurably help in this version.
 
 ## 8. Conclusion
 
 Carbon 0 shows that a language model trained without backpropagation can, after pretraining, learn new facts into
-its weights during sleep and state them in its own words in a later conversation, at a small fraction of the
-memory cost of fine-tuning. It also shows where this approach currently stops: it needs repetition, binds facts
+its weights during sleep and state them in its own words in a later conversation, in less time and
+memory than fine-tuning every layer of a same-size Transformer. It also shows where this approach currently stops: it needs repetition, binds facts
 told together imperfectly, fades over weeks, and did not gain usable recall from learning without sleep. Our
 next model targets single-exposure learning and retention.
 

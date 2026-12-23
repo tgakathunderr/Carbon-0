@@ -25,17 +25,17 @@ This answer is from the [test log](results/logs/12-22d_learning_while_chatting.t
 ## Why it matters
 
 Normally a model's weights are fixed once it ships, and what a chatbot remembers about you is text saved next to it and
-read back in. Carbon 0 tests another way, where the model itself changes a little each night, cheaply.
+read back in. Carbon 0 tests another way, where the model itself changes a little each night, on an ordinary CPU.
 
 | What changed | Measured |
 |---|---|
 | **New facts end up in the model's own weights** | For facts told three times, one sleep takes own-words recall from 4% to **69%**, with the memory rules off |
-| **Learning needs very little extra memory** | 2.8 MB per night, against 1,550.8 MB for fine-tuning all layers of a same-size Transformer: about **550x less** |
-| **Learning is quick on an ordinary CPU** | 37.5 s per night on 4 threads, against 128.3 s: about **3.4x faster** |
+| **Learning needs less extra memory** | 201 MB for a night, against 1,609 MB for fine-tuning all layers of a same-size Transformer (about **8x less**) and 642 MB for its top two layers (about **3x less**) |
+| **Learning is quick on an ordinary CPU** | 37.5 s per night on 4 threads, against 128.3 s for all layers of that Transformer: about **3.4x faster** |
 | **No backpropagation, at any stage** | Pretraining and nightly learning both use local rules only |
 
 If this scales, an assistant could learn its user on the user's own device, with no GPU and nothing uploaded. Carbon 0
-does not show that yet: it is small, it forgets over weeks, and it was measured on a cloud CPU, not a phone. The Transformer
+does not show that yet: it is small, it forgets over weeks, and it was measured on a cloud CPU and a laptop, not a phone. The Transformer
 also keeps facts better and writes better (see the results and limits below).
 
 ## Quick start
@@ -60,15 +60,30 @@ hand-written memory rules (see the model card).
 | Facts kept over 5 days (multiple choice) | 75% | 96% |
 | Facts kept over 40 days | about 22% | about 70% |
 | Damage to general chat after learning | +0.024 bits | +0.044 bits |
-| One night of learning, 4 CPU threads | 37.5 s, 2.8 MB extra | 128.3 s, 1550.8 MB extra |
+| One night of learning, 4 cloud CPU threads | 37.5 s | 128.3 s |
+| Extra memory for one night (retest) | 201 MB | 1,609 MB |
 | Bits per character, held-out dialogue | 1.118 | 0.808 |
 
 A Transformer that fine-tunes only its top two layers does about as little damage as Carbon 0 (+0.022 bits) and keeps more
-over 5 days (90%). The cost of its night was not measured, so the cost comparison is with all-layer fine-tuning only.
+over 5 days (90%). The cost of its night is below.
 
-The memory figures are the *extra* memory used while learning. They leave out Carbon's personal layer, which is set up
-beforehand (about 186 MB in this code), and the Transformer's own weights (about 97 MB). The whole test process used 2.9 GB
-for Carbon 0 and 3.4 GB for the Transformer.
+**What a night costs.** Each model ran one night alone in its own process, on 4 threads of a laptop CPU
+([log](results/logs/12-23_night_cost_retest.txt), [script](src/night_cost.py)):
+
+| One night | Extra memory | Time |
+|---|---|---|
+| Carbon 0 | 201 MB | 77 s |
+| Transformer, top two layers | 642 MB | 171 s |
+| Transformer, all layers | 1,609 MB | 316 s |
+| Transformer, top two layers, one text window at a time | 171 MB | 189 s |
+
+So careful fine-tuning of the top two layers can use slightly less memory than Carbon 0. *Extra* memory means what the
+process used beyond what it held just before the night. It leaves out Carbon's personal layer, which is set up beforehand
+(about 186 MB in this code), and the Transformer's own weights (about 97 MB).
+
+**Correction, 23 December 2026.** Earlier versions said a night took 2.8 MB, about 550x less than the Transformer. That was
+wrong. The first test ran every model in one process and counted only how much the process grew, which missed most of the
+memory Carbon 0 used. The times and recall results are not affected.
 
 Full tables, method and limits: `MODEL_CARD.md` and the paper ([PDF](paper/carbon0_paper.pdf), [text](paper/carbon0_paper.md)).
 
@@ -79,7 +94,7 @@ Full tables, method and limits: `MODEL_CARD.md` and the paper ([PDF](paper/carbo
 | `carbon0_chat.py` | Run Carbon 0 (CPU). `--pure` switches the memory rules off |
 | `space/` | The browser version (JavaScript and WebGPU), with the tests that compare it with the Python original |
 | `notebooks/` | Kaggle notebooks: dataset, training, evaluation, sleep and in-chat learning tests |
-| `src/` | Source of the training and evaluation notebooks |
+| `src/` | Source of the training and evaluation notebooks, and `night_cost.py`, the test of what a night costs |
 | `results/` | Logs of every run reported |
 | `paper/` | Paper: PDF, text version and LaTeX source |
 

@@ -20,8 +20,12 @@ After pretraining the base is frozen; each user's Carbon learns new facts during
 ## Headline numbers
 - Memory rules off, fact told 3x, one sleep, new chat: **69%** said in its own words (control 4%), **92%** by
   multiple choice (control 8%). Source check: carried by the weights (7/12 weights only vs 1/12 memory only).
-- One night of learning: 37.5 s and 2.8 MB extra (fine-tuning all layers of a same-size
-  Transformer: 128.3 s, 1.55 GB extra). About 550x less extra memory and 3.4x faster.
+- One night of learning takes 37.5 s on 4 cloud CPU threads, against 128.3 s for fine-tuning all layers of a same-size
+  Transformer: about 3.4x faster.
+- It needs 201 MB of extra memory, against 1,609 MB for all layers (about 8x less) and 642 MB for the top two layers
+  (about 3x less). Fine-tuning the top two layers one text window at a time needs 171 MB, slightly less than Carbon 0.
+- **Correction, 23 December 2026:** these notes first said 2.8 MB and about 550x less. That was wrong: the first test missed
+  most of the memory Carbon 0 used. `src/night_cost.py` is the corrected test.
 - Damage to general chat: +0.024 bits after 5 days (Transformer +0.044 with all layers fine-tuned, +0.022 with
   only its top two). In the 69% test above, one night cost +0.051 bits.
 

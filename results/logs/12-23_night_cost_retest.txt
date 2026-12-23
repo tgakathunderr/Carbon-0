@@ -1,0 +1,10 @@
+Night cost retest, 23 December 2026. Script: src/night_cost.py
+Laptop CPU, 4 threads, Windows 11, PyTorch 2.13 (CPU). One full night per model, one run each, each model alone in its own process.
+process_peak_mb: how much the process grew during the night (the figure we quote). tensor_peak_mb: the most memory held in tensors
+at once during the night, from PyTorch's own allocation record. talk_peak_mb: the same for hearing one line or one forward pass.
+The Transformer's weights are random here: the cost of a night does not depend on their values.
+
+{"case": "carbon", "user_layers": 2, "chat_dreams": 160, "dream_batch": 256, "interleave": 0.5, "night_fade": 1.0, "night_s": 77.1, "process_peak_mb": 200.9, "process_before_mb": 1963.7, "talk_peak_mb": 16.2, "tensor_peak_mb": 104.8}
+{"case": "top2", "trained_millions": 8.01, "night_s": 171.4, "process_peak_mb": 641.8, "process_before_mb": 1023.2, "talk_peak_mb": 7.0, "tensor_peak_mb": 400.7}
+{"case": "all", "trained_millions": 24.14, "night_s": 315.9, "process_peak_mb": 1608.7, "process_before_mb": 1039.6, "talk_peak_mb": 7.0, "tensor_peak_mb": 1100.5}
+{"case": "top2-micro", "trained_millions": 8.01, "night_s": 189.3, "process_peak_mb": 170.6, "process_before_mb": 1022.8, "talk_peak_mb": 7.0, "tensor_peak_mb": 117.9}
