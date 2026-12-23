@@ -5,11 +5,16 @@
 A language model built on the BIB-3 brain architecture. Trained with local rules only, no backpropagation.
 After pretraining the base is frozen; each user's Carbon learns new facts during sleep.
 
+- **Talk to it in your browser:** https://huggingface.co/spaces/UnikAILab/Carbon-0 (the first visit downloads 134 MB; sleep needs WebGPU)
+- **Weights:** https://huggingface.co/UnikAILab/Carbon-0
+- **Paper:** https://github.com/tgakathunderr/Carbon-0/blob/master/paper/carbon0_paper.pdf
+
 ## Files
-- `carbon0_device.pt` (170 MB): frozen base weights
-- `carbon0_base.pt` (938 MB): the same model in full training form, for further training
+- `carbon0_device.pt` (170 MB, on Hugging Face): frozen base weights
+- `carbon0_base.pt` (938 MB, on Hugging Face): the same model in full training form, for further training
 - `carbon0_chat.py`: chat program (CPU). `--pure` switches off the hand-written memory rules
-- `MODEL_CARD.md`, `paper/carbon0_paper.md`, `CITATION.cff`, `LICENSE` (Apache 2.0)
+- `MODEL_CARD.md`, `paper/` (PDF, text and LaTeX source), `CITATION.cff`, `LICENSE` (Apache 2.0)
+- `space/`: the browser version (JavaScript and WebGPU)
 - `notebooks/`, `src/`, `results/logs/`: everything needed to rebuild and re-evaluate it
 
 ## Headline numbers
@@ -18,10 +23,10 @@ After pretraining the base is frozen; each user's Carbon learns new facts during
 - One night of learning: 37.5 s and 2.8 MB extra (fine-tuning all layers of a same-size
   Transformer: 128.3 s, 1.55 GB extra). About 550x less extra memory and 3.4x faster.
 - Damage to general chat: +0.024 bits after 5 days (Transformer +0.044 with all layers fine-tuned, +0.022 with
-  only its top two).
+  only its top two). In the 69% test above, one night cost +0.051 bits.
 
 ## Known limits
-Needs repetition; own-words recall shown on one kind of fact; mixes up facts told together; fades over weeks
+Needs repetition; small tests (48 own-words questions, 12 for each of four kinds of fact); mixes up facts told together; fades over weeks
 (~22% at 40 days vs ~70% for the Transformer); no learning during a chat without sleep; rough language
 (1.118 vs 0.808 bits per character); one training seed.
 
