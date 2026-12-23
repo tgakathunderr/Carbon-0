@@ -1,0 +1,102 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agrawal(2026)]{agrawal2026bib3}
+Vihaan Agrawal.
+\newblock One brain, many worlds: {BIB-3}, a backpropagation-free brain
+  architecture for organismic {AI}.
+\newblock UnikAI Lab technical report and open-source release,
+  \url{https://github.com/tgakathunderr/BIB-3}, 2026.
+
+\bibitem[Atmuri and Bhogarajula(2026)]{atmuri2026art}
+Ashmith Atmuri and Yashaswini~Rao Bhogarajula.
+\newblock The art of not forgetting: A local learning architecture for
+  continual learning.
+\newblock \emph{arXiv preprint arXiv:2607.26523}, 2026.
+\newblock \doi{10.48550/arXiv.2607.26523}.
+
+\bibitem[Behrouz et~al.(2026)Behrouz, Hashemi, Javanmard, and
+  Mirrokni]{behrouz2026sleep}
+Ali Behrouz, Farnoosh Hashemi, Adel Javanmard, and Vahab Mirrokni.
+\newblock Language models need sleep: Learning to self-modify and consolidate
+  memories.
+\newblock \emph{arXiv preprint arXiv:2606.03979}, 2026.
+\newblock \doi{10.48550/arXiv.2606.03979}.
+
+\bibitem[Gordon et~al.(2019)Gordon, Rawlinson, and Ahmad]{gordon2019long}
+Jeremy Gordon, David Rawlinson, and Subutai Ahmad.
+\newblock Long distance relationships without time travel: Boosting the
+  performance of a sparse predictive autoencoder in sequence modeling.
+\newblock \emph{arXiv preprint arXiv:1912.01116}, 2019.
+\newblock \doi{10.48550/arXiv.1912.01116}.
+
+\bibitem[Kolen and Pollack(1994)]{kolen1994backpropagation}
+John~F. Kolen and Jordan~B. Pollack.
+\newblock Backpropagation without weight transport.
+\newblock In \emph{Proceedings of the IEEE International Conference on Neural
+  Networks (ICNN'94)}, volume~3, pages 1375--1380. IEEE, 1994.
+\newblock \doi{10.1109/ICNN.1994.374486}.
+
+\bibitem[Kosowski et~al.(2025)Kosowski, Uzna{\'n}ski, Chorowski, Stamirowska,
+  and Bartoszkiewicz]{kosowski2025dragon}
+Adrian Kosowski, Przemys{\l}aw Uzna{\'n}ski, Jan Chorowski, Zuzanna
+  Stamirowska, and Micha{\l} Bartoszkiewicz.
+\newblock The dragon hatchling: The missing link between the transformer and
+  models of the brain.
+\newblock \emph{arXiv preprint arXiv:2509.26507}, 2025.
+\newblock \doi{10.48550/arXiv.2509.26507}.
+
+\bibitem[Kumaran et~al.(2016)Kumaran, Hassabis, and
+  McClelland]{kumaran2016what}
+Dharshan Kumaran, Demis Hassabis, and James~L. McClelland.
+\newblock What learning systems do intelligent agents need? complementary
+  learning systems theory updated.
+\newblock \emph{Trends in Cognitive Sciences}, 20\penalty0 (7):\penalty0
+  512--534, 2016.
+\newblock \doi{10.1016/j.tics.2016.05.004}.
+
+\bibitem[Launay et~al.(2020)Launay, Poli, Boniface, and
+  Krzakala]{launay2020direct}
+Julien Launay, Iacopo Poli, Fran{\c{c}}ois Boniface, and Florent Krzakala.
+\newblock Direct feedback alignment scales to modern deep learning tasks and
+  architectures.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~33, pages 9346--9360, 2020.
+\newblock \doi{10.48550/arXiv.2006.12878}.
+
+\bibitem[Lee et~al.(2026)Lee, McLeish, Goldstein, and Fanti]{lee2026sleep}
+Sangyun Lee, Sean McLeish, Tom Goldstein, and Giulia Fanti.
+\newblock Do language models need sleep? offline recurrence for improved online
+  inference.
+\newblock \emph{arXiv preprint arXiv:2605.26099}, 2026.
+\newblock \doi{10.48550/arXiv.2605.26099}.
+
+\bibitem[Lillicrap et~al.(2020)Lillicrap, Santoro, Marris, Akerman, and
+  Hinton]{lillicrap2020backpropagation}
+Timothy~P. Lillicrap, Adam Santoro, Luke Marris, Colin~J. Akerman, and Geoffrey
+  Hinton.
+\newblock Backpropagation and the brain.
+\newblock \emph{Nature Reviews Neuroscience}, 21\penalty0 (6):\penalty0
+  335--346, 2020.
+\newblock \doi{10.1038/s41583-020-0277-3}.
+
+\bibitem[Tadros et~al.(2022)Tadros, Krishnan, Ramyaa, and
+  Bazhenov]{tadros2022sleep}
+Timothy Tadros, Giri~P. Krishnan, Ramyaa Ramyaa, and Maxim Bazhenov.
+\newblock Sleep-like unsupervised replay reduces catastrophic forgetting in
+  artificial neural networks.
+\newblock \emph{Nature Communications}, 13:\penalty0 7742, 2022.
+\newblock \doi{10.1038/s41467-022-34938-7}.
+
+\bibitem[Valencia-Ni{\~n}o(2026)]{valencianino2026backprop}
+C{\'e}sar~Hernando Valencia-Ni{\~n}o.
+\newblock Backpropagation-free continual learning: A unified energy-based
+  framework, reproducible benchmark, and open challenges.
+\newblock \emph{Analytics}, 5\penalty0 (4):\penalty0 53, 2026.
+\newblock \doi{10.3390/analytics5040053}.
+
+\end{thebibliography}

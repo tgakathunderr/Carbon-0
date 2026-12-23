@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Carbon 0: A Backpropagation-Free Language Model That Learns New Facts in Sleep}
+
+\author{Vihaan Agrawal\\UnikAI Lab\\\texttt{https://www.unikai.in}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deployed language models are typically frozen after pretraining: apparent memory of a user is maintained externally in the prompt or a retrieval store rather than in the model's weights. Updating weights on-device via gradient-based fine-tuning requires backpropagation, optimizer states, and memory footprints that exceed constrained edge hardware while risking catastrophic forgetting. We present \textbf{Carbon 0}, a 25.27M-forward-synapse character-level conversational language model built on the BIB-3 brain architecture and trained end-to-end exclusively with local learning rules---without backpropagation or automatic differentiation at any stage. Following pretraining on ${\approx}232\text{M}$ characters (${\approx}6.2\text{ h}$ on a single free Kaggle T4 GPU), the base model is frozen and each user is assigned a small, norm-bounded personal layer updated only during an offline sleep phase via interleaved replay of stored conversational moments and general memories. With all hand-written memory rules disabled (\texttt{-{}-pure}), Carbon 0 is told a novel fact three times, sleeps once, and in a new conversation states the fact in its own words in \textbf{69\%} of 48 questions spanning four kinds of fact (control: 4\%) and ranks it first among 11 candidates in \textbf{92\%} (control: 8\%). A 12-question source check indicates that recall resides in the consolidated weights: disabling stored moments leaves recall largely intact (7/12 vs.\ 8/12), whereas resetting the personal layer eliminates it (1/12). One night of consolidation requires \textbf{37.5\,s} and \textbf{2.8\,MB} of extra working memory on four CPU threads, compared with 128.3\,s and 1{,}550.8\,MB for nightly all-layer fine-tuning of a matched 24.14M-parameter Transformer (${\approx}550\times$ lower extra memory, $3.4\times$ faster), while causing less general-dialogue degradation after five days ($+0.024$ vs.\ $+0.044$ bits per character; $+0.022$ for top-2-layer Transformer fine-tuning). We also report clear negative results and limitations: Carbon 0 trails the Transformer in base language modeling (1.118 vs.\ 0.808 bits/char) and 40-day retention (${\approx}22\%$ vs.\ ${\approx}70\%$), requires repetition, suffers same-day binding errors, and fails to consolidate during awake conversation without sleep. Weights, code, training and evaluation notebooks, and evaluation logs are released openly under Apache-2.0.
+\end{abstract}
+
+% -----------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Continual learning after pretraining---acquiring new user-specific facts in model weights without forgetting general capabilities---remains an open problem for language models. Production assistants simulate persistence by keeping user facts in long context windows or external retrieval databases while leaving the underlying weights unchanged. Gradient-based fine-tuning can modify weights, but backpropagation through time or attention layers requires storing activation graphs and optimizer states (such as AdamW first and second moments), imposing gigabyte-scale memory overhead and risking degradation of general language competence.
+
+Biological brains solve this stability--plasticity dilemma differently. Under Complementary Learning Systems (CLS) theory \citep{kumaran2016what}, episodic experience is encoded rapidly in the hippocampus during waking interaction and gradually consolidated into neocortical weights during offline sleep via interleaved replay. Synaptic change in the brain is thought to rely on locally available signals rather than on explicit backpropagation \citep{lillicrap2020backpropagation}.
+
+\textbf{Carbon 0} tests whether a conversational language model built on this biological plan---and trained from scratch using only local learning rules---can hold dialogue and then consolidate new post-deployment facts directly into its weights cheaply on a CPU. Carbon 0 instantiates the BIB-3 brain architecture \citep{agrawal2026bib3} for a character-level text interface, with PyTorch autograd globally disabled (\texttt{torch.set\_grad\_enabled(False)}).
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{End-to-end backpropagation-free conversational pretraining.} We train a 25.27M-forward-synapse (47.67M total including feedback and fixed connections) character-level dialogue model on ${\approx}232\text{M}$ characters in ${\approx}6.2\text{ h}$ on a single free cloud GPU using local Kolen--Pollack feedback alignment and per-neuron gain control.
+  \item \textbf{Per-user wake--sleep continual learning.} After freezing the base brain (verified by checksum), each user receives a bounded personal layer on top of the frozen core, an episodic hippocampus, and nightly interleaved sleep replay.
+  \item \textbf{Weight-level recall without hand-written rules.} With all heuristic chat rules switched off (\texttt{-{}-pure}), one night of sleep raises free-form own-words recall of novel facts from 4\% to 69\% (92\% multiple choice), and a source check separates weight consolidation (7/12) from stored-moment lookup (1/12).
+  \item \textbf{Matched Transformer comparison and negative results.} We benchmark Carbon 0 against a 24.14M-parameter character-level Transformer trained on the same corpus across retention (5--40 days), general-dialogue damage, language quality, and CPU memory/time cost, and document a clear negative result for online awake learning without sleep.
+  \item \textbf{Transparent failure reporting and correction.} We document an earlier evaluation error in which a hand-written chat rule produced a spurious 100\% recall score (Section~\ref{sec:rules}), examine a likely mechanism behind multi-week forgetting, and release the weights, notebooks, and evaluation logs.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Language models without backpropagation.}
+Direct Feedback Alignment (DFA) has been scaled to Transformer language modeling on WikiText-103, though hybrid components still relied on backpropagation \citep{launay2020direct}. Time-local predictive learning has demonstrated small-scale sequence modeling without backpropagation through time \citep{gordon2019long}. Most closely related is CMP \citep{atmuri2026art}, a ${\approx}6.5\text{M}$-parameter local-learning byte-level architecture evaluated across 15 sequential domains that achieves markedly lower catastrophic forgetting than parameter-matched Transformers at a substantial cost in bits-per-byte and without conversational interaction. Carbon 0 extends backpropagation-free language modeling to multi-turn dialogue, post-deployment single-fact acquisition, and offline sleep consolidation.
+
+\paragraph{Sleep and complementary learning systems.}
+CLS theory posits fast hippocampal encoding paired with slow, interleaved cortical consolidation to prevent catastrophic interference \citep{kumaran2016what}. Sleep-like unsupervised replay combined with Hebbian plasticity reduces forgetting in artificial vision classifiers \citep{tadros2022sleep}. Recent benchmarking of backpropagation-free continual learning highlights that replay itself accounts for a large share of reported retention gains \citep{valencianino2026backprop}; Carbon 0 explicitly incorporates interleaved replay as a core component of its sleep cycle and reports it as part of the method.
+
+Two recent papers study sleep in language models directly. \citet{behrouz2026sleep} consolidate short-term memories into long-term parameters through distillation and reinforcement learning, followed by a self-improvement ``dreaming'' phase. \citet{lee2026sleep} periodically convert recent context into persistent fast weights through offline recurrent passes and a learned local rule, improving long-horizon reasoning in hybrid state-space models. Carbon 0 differs from both in using local learning rules for pretraining as well as for sleep, and in testing whether individual facts told in conversation can be stated in a later one. We do not compare against either method experimentally.
+
+\paragraph{Fast weights and brain-inspired language models.}
+The Dragon Hatchling (BDH) introduces Hebbian synaptic plasticity as working memory during inference in a brain-inspired language model, but trains its base parameters via backpropagation and leaves consolidation of fast working memory into long-term weights to future work \citep{kosowski2025dragon}. Carbon 0 differs by eliminating backpropagation throughout both pretraining and post-deployment consolidation.
+
+% -----------------------------------------------------------------------------
+\section{Model Architecture and Local Learning}
+\label{sec:model}
+
+Carbon 0 adapts the BIB-3 brain architecture \citep{agrawal2026bib3} to a character-level conversational stream over an alphabet of $V = 49$ symbols. At every discrete tick $t$, the model observes one symbol $y_t \in \{0,\dots,V-1\}$ together with a binary self-speech indicator $m_t \in \{0,1\}$ denoting whether Carbon itself emitted $y_t$.
+
+\subsection{Input Representation and Fixed Context Memories}
+\label{sec:inputs}
+
+To provide multi-timescale temporal context without recurrent backpropagation, the cortical input vector $x_t \in \R^{D_{\text{in}}}$ concatenates four fixed, task-blind representations:
+\begin{enumerate}
+  \item \textbf{Sensory window} ($4V + 4 = 200$ dims): one-hot encodings of the 4 most recent symbols and the 4 most recent self-speech flags.
+  \item \textbf{Echo-state working memory} ($H = 1024$ dims): a fixed leaky recurrent reservoir,
+  \begin{equation}
+    h_t = \alpha \odot h_{t-1} + (1 - \alpha) \odot \tanh\!\left(W_{\text{in}} u_t + W_{\text{rec}} h_{t-1}\right), \qquad \tilde{h}_t = \sqrt{\frac{1+\alpha}{1-\alpha}} \odot h_t,
+  \end{equation}
+  where $u_t \in \R^{V+1}$ is the current symbol one-hot plus $m_t$, $W_{\text{rec}}$ has spectral scaling $0.9/\sqrt{H}$, and decay constants $\alpha_i$ are linearly spaced in $[0, 0.995]$ (spanning immediate ticks to ${\approx}200$ characters).
+  \item \textbf{Letter $n$-gram trace} ($D_{\text{lex}} = 256$ dims): a fading sum ($\lambda_{\text{lex}} = 0.85$) of fixed unit-variance random codes indexed by hashed 3-gram and 4-gram symbol tuples (table size $32{,}768$), rescaled by $\sqrt{1-\lambda_{\text{lex}}^2}$.
+  \item \textbf{Slotted word memory} ($D_{\text{word}} = 512$ dims): hashes each alphanumeric word into a fixed random code (table size $65{,}536$) and maintains the current word plus the last $K = 8$ whole words in distinct fixed coordinate permutations, combined with exponential slot weights $\lambda_{\text{word}}^k$ ($\lambda_{\text{word}} = 0.9$, normalized to unit $\ell_2$ norm).
+\end{enumerate}
+Together, $D_{\text{in}} = 200 + 1024 + 256 + 512 = 1992$. None of these context projections are trained; the cortex learns to read them.
+
+\subsection{Residual Predictive Cortex and Local Plasticity}
+\label{sec:cortex}
+
+The cortex is a depth-$L$ ($L=6$) residual network of width $d = 2048$ rate neurons with residual scaling $g = 1/\sqrt{L}$. Forward weights $W_\ell$ are sparsely initialized (10\% density, uniform in $\pm 1/\sqrt{0.1\,d_{\text{in}}}$). Given input $r_0 = x_t$:
+\begin{equation}
+  v_0 = W_0 r_0 + b_0, \quad r_1 = \phi(v_0); \qquad
+  v_\ell = W_\ell r_\ell + b_\ell, \quad r_{\ell+1} = r_\ell + g\,\phi(v_\ell) \quad (\ell = 1,\dots,L-1),
+\end{equation}
+where $\phi(v)$ applies zero-mean RMS normalization followed by a LeakyReLU ($\alpha_{\text{leak}} = 0.01$, $\varepsilon = 10^{-5}$):
+\begin{equation}
+  \hat{v} = \frac{v - \bar{v}}{\sqrt{\operatorname{mean}((v-\bar{v})^2) + \varepsilon}}, \qquad
+  \phi(v) = \max(\hat{v}, 0) + \alpha_{\text{leak}} \min(\hat{v}, 0).
+\end{equation}
+Three linear readouts map the top cortical state $r_L$ to next-symbol logits (\texttt{forecast}, $V$ outputs), action logits (\texttt{actor}, $V$ outputs), and state value (\texttt{critic}, 1 output). Next-symbol probabilities are $p_t = \operatorname{softmax}(W_{\text{fc}} r_L + b_{\text{fc}})$.
+
+\paragraph{Local credit assignment without weight transport.}
+Upon observing the next symbol $y_{t+1}$, the local forecast error is $e_{\text{fc}} = \mathbf{1}_{y_{t+1}} - p_t$. Rather than transposing forward weights via backpropagation, errors travel downward through separate learned feedback synapses $B_{\text{fc}} \in \R^{V \times d}$ and $B_\ell \in \R^{d \times d}$ following the Kolen--Pollack mechanism \citep{kolen1994backpropagation}:
+\begin{equation}
+  s_L = B_{\text{fc}}^\top e_{\text{fc}}, \qquad
+  \delta_\ell = \phi'(v_\ell; g_\ell s_{\ell+1}), \qquad
+  s_\ell = s_{\ell+1} + B_\ell^\top \delta_\ell \quad (\ell = L-1,\dots,1),
+\end{equation}
+with $g_0 = 1$ and $g_\ell = g$ for $\ell \ge 1$, where $\phi'(v_\ell; u)$ is the local Jacobian-vector product of $\phi$ at $v_\ell$.
+
+\paragraph{Per-neuron gain control in place of an optimizer.}
+To stabilize local updates without storing per-weight Adam moments, every pre-synaptic rate $r_\ell$ and post-synaptic error $\delta_\ell$ is normalized by a per-neuron running RMS estimator $G(\cdot)$ (exponential decay $\rho = 10^{-3}$, bias-corrected, clamped to $[-10, 10]$). For a batch of $n$ parallel streams (or dreamed moments), the local weight update is:
+\begin{equation}
+  \Delta W_\ell = \frac{\eta}{n}\, G_{\text{taught},\ell}(\delta_\ell)^\top G_{\text{heard},\ell}(r_\ell), \qquad
+  \Delta b_\ell = \eta\,\operatorname{mean}\!\left(G_{\text{taught},\ell}(\delta_\ell)\right).
+\end{equation}
+During base pretraining, both forward and feedback synapses receive the identical local increment $\Delta W_\ell$ and uniform multiplicative weight decay $(1 - \lambda_{\text{fade}} \eta / \eta_0)$ with $\lambda_{\text{fade}} = 10^{-5}$, causing $B_\ell$ to align with $W_\ell$ asymptotically without ever copying or transposing weights \citep{kolen1994backpropagation}. The base learning rate decays hyperbolically as $\eta(t) = \eta_0 / (1 + t / 200{,}000)$ with $\eta_0 = 2 \times 10^{-3}$.
+
+\paragraph{Parameter count.}
+Carbon 0 (XL configuration: $L=6, d=2048, H=1024$) contains \textbf{25.27M forward synapses} and \textbf{47.67M total parameters} including feedback synapses and fixed context projections. The exported inference/device checkpoint (\texttt{carbon0\_device.pt}) is ${\approx}170\text{ MB}$.
+
+\subsection{Hippocampus, Bounded Personal Layer, and Sleep Replay}
+\label{sec:sleep}
+
+\paragraph{Episodic hippocampus.}
+Each moment is keyed by a fixed random projection of the top cortical rate normalized to unit $\ell_2$ norm, $k_t = P r_L / (\|P r_L\|_2 + 10^{-9}) \in \R^{64}$, and stored in a circular buffer alongside the next symbol $y_{t+1}$, the compressed input scene (FP16), and a surprise weight $w_t = -\log(p_t(y_{t+1}) + 10^{-9}) \cdot \text{importance}$. During recall, cosine similarities to stored keys compete via a top-$k$ ($k=32$) softmax with sharpness $\beta = 30$, producing a memory distribution gated by familiarity $\exp(-\kappa(1 - s_{\max}))$ and modulated by a dopamine-trained standing weight. The base hippocampus holds $200{,}000$ general moments; each user receives a separate $20{,}000$-slot personal hippocampus.
+
+\paragraph{Frozen base and bounded personal layer.}
+After pretraining, all base weights ($W_\ell, b_\ell, B_\ell$) and gain statistics are frozen (verified by SHA checksum in evaluation). Each user is assigned an additive personal delta layer $(\Delta W_\ell^{(u)}, \Delta b_\ell^{(u)}, \Delta B_\ell^{(u)})$ on the top two cortical layers ($\ell \in \{4,5\}$) and readouts, initialized to zero. Effective weights are $W_\ell + \Delta W_\ell^{(u)}$. To bound drift, every 20 local update steps each personal weight matrix is radially projected onto a Frobenius-norm ball of radius $\gamma = 0.15$ relative to its base layer:
+\begin{equation}
+  \text{if } \|\Delta W_\ell^{(u)}\|_F > \gamma \|W_\ell\|_F: \quad
+  \Delta W_\ell^{(u)} \leftarrow \Delta W_\ell^{(u)} \cdot \frac{\gamma \|W_\ell\|_F}{\|\Delta W_\ell^{(u)}\|_F},
+  \label{eq:cap}
+\end{equation}
+and the personal feedback delta tracks the bounded forward delta.
+
+\paragraph{Nightly sleep consolidation.}
+During waking conversation, \texttt{awake\_learning} is disabled: interactions are only written into the user's hippocampus. When \texttt{/sleep} is invoked, Carbon 0 runs $N_{\text{dreams}} = 160$ replay batches (batch size $B = 256$, fixed user step $\eta_u = 2 \times 10^{-4}$). Each batch samples $B$ user moments proportional to $w_i + 0.05$ (prioritizing surprising/repeated facts) and concatenates $0.5 B$ randomly drawn general moments from the frozen core hippocampus (\texttt{interleave} $= 0.5$). Each dreamed scene is passed through the current cortex and updates only the personal layer via the same local rule.
+
+% -----------------------------------------------------------------------------
+\section{Pretraining}
+\label{sec:training}
+
+\paragraph{Corpus.}
+Carbon 0 was pretrained on ${\approx}232\text{M}$ characters of openly licensed English text (Table~\ref{tab:corpus}), all permitting commercial use, with 1\% of each source held out for validation. Several dialogue and story sources were synthetically generated by larger language models.
+
+\begin{table}[t]
+\centering
+\caption{Pretraining corpus composition (${\approx}232\text{M}$ characters before thinning; 1\% held out per source).}
+\label{tab:corpus}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Category / Share & License \\
+\midrule
+Topical-Chat (Amazon) & Dialogue (${\approx}65\%$ combined) & CDLA-Sharing-1.0 \\
+OpenAssistant OASST2 & Dialogue & Apache-2.0 \\
+SODA (GPT-3.5 generated) & Dialogue & CC BY 4.0 \\
+Synthetic-Persona-Chat (Google) & Dialogue & CC BY 4.0 \\
+Simple English Wikipedia & Simple text (${\approx}30\%$ combined) & CC BY-SA 4.0 / GFDL \\
+TinyStories (GPT-3.5/4 generated) & Simple text & CDLA-Sharing-1.0 \\
+Scripted Carbon 0 lessons & Lessons (${\approx}5\%$) & UnikAI Lab \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Life stages.}
+Pretraining ran in $256$ parallel lives sharing one cortex (seed 0). The three stages took ${\approx}6.2\text{ h}$ on one free Kaggle NVIDIA T4 GPU; the full notebook run, including its tests, took ${\approx}7.5\text{ h}$:
+\begin{enumerate}
+  \item \textbf{Childhood:} One pass of next-symbol prediction over the corpus (224.6M characters after thinning repeated scripted lessons), keeping the checkpoint with the best held-out score (at 218M characters), with periodic core sleep every $2{,}000$ waking ticks ($200$ dreams per sleep).
+  \item \textbf{School:} 31.6M characters of conversation and scripted lessons covering identity, recalling user-shared facts (from disjoint training name/word pools), following simple rules, and expressing uncertainty.
+  \item \textbf{Practice:} $400$ scripted interactive chats with actor--critic dopamine rewards to tune reply policy and memory-voice standing. In Carbon 0, this practice stage did not yield measurable improvement over the post-school model (Section~\ref{sec:limits}).
+\end{enumerate}
+The resulting weights were saved and frozen as the release base (\texttt{v10}).
+
+% -----------------------------------------------------------------------------
+\section{Experimental Setup}
+\label{sec:eval}
+
+All continual-learning evaluations use procedurally generated nonce words from test-only syllable pools, so that pretraining cannot contain the target facts. There are four kinds of fact: colours of made-up objects (\emph{``a vrispo is brown''}), names (\emph{``my sister is called \ldots''}), likes and dislikes (\emph{``i love \ldots''}), and events (\emph{``on monday i went to \ldots''}). In the single-night tests, facts are taught in pairs of the same kind, so that a reply can be right, swapped with the other fact, or wrong.
+
+\paragraph{Metrics.}
+\begin{itemize}
+  \item \textbf{Own-words recall (free generation):} After sleep, a fresh conversation is started and Carbon 0 is queried directly (e.g., \emph{``what colour is a vrispo?''}). A reply is scored correct if it contains the target value and does not contain the competing value taught alongside it.
+  \item \textbf{Multiple-choice accuracy:} The correct value is ranked against 10 distractor alternatives using only the cortex's \texttt{forecast} next-symbol log-probabilities (memory voice disabled); random chance is ${\approx}9.1\%$.
+  \item \textbf{General-dialogue damage ($\Delta$ BPC):} Change in bits per character on held-out SODA dialogue with the user's personal layer active, relative to the frozen base. We set a pre-specified tolerance of $+0.05$ bits/char.
+\end{itemize}
+
+\paragraph{Memory rules off (\texttt{-{}-pure}).}
+The interactive chat script includes product heuristics (Section~\ref{sec:rules}). Every own-words result we report for Carbon 0 is measured with all hand-written memory rules disabled (no saved-transcript lookup, no letter-by-letter copying, and no forced \emph{``I don't know''} fallback), except the 100\% score discussed as an error in Section~\ref{sec:rules}. The multi-day and Transformer comparison in Section~\ref{sec:comparison} was run with the shipped chat client, rules included. Its multiple-choice scores are computed from the cortex's own next-symbol probabilities, which the rules do not enter, although the rules could shape Carbon 0's replies while the facts were being told.
+
+\paragraph{Matched Transformer baseline.}
+We trained a character-level GPT-style Transformer ($d=576$, 6 layers, 8 heads, context length 256, 24.14M parameters, AdamW) on the same childhood and school text, in one pass. It skips the practice stage. Its nightly consolidation consists of 40 fine-tuning steps on the user's conversation interleaved with 50\% general replay. We also evaluated a top-2-layer fine-tuning variant and a no-replay ablation.
+
+\paragraph{Setting selection.}
+Both models were tuned before the comparison. Carbon 0's sleep setting (160 dreams, no nightly fading of stored moments) was chosen from four options by 5-day retention on colour facts, where the options scored 55--59\%, within each other's confidence intervals. Each Transformer variant's fine-tuning learning rate was chosen from five values on a single-night colour test. The tuning runs used the same random seeds as the final tests, so some colour facts in Table~\ref{tab:comparison} were also seen during tuning, for both models. No setting was chosen using own-words recall.
+
+% -----------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Single-Night Sleep Consolidation and Source Check}
+\label{sec:single-night}
+
+The test has 48 novel facts, 12 of each kind (colours, names, likes, events). Facts were taught in pairs, each stated 3 times and followed by 4 lines of unrelated chat, then one night of sleep (160 dreams), and queried in a brand-new chat with memory rules disabled. We logged the total score but not the split by kind of fact. Table~\ref{tab:sleep} summarizes the main consolidation result and a source check on 12 of the colour questions.
+
+\begin{table}[t]
+\centering
+\caption{Top: Recall of 48 novel facts told 3 times after one night of sleep, with all hand-written memory rules disabled. Damage is measured on the last simulated user. Bottom: Source check over 12 post-sleep colour questions, isolating stored moments vs.\ personal-layer weights.}
+\label{tab:sleep}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Condition (48 facts) & Own Words & Multiple Choice & Damage ($\Delta$ BPC) \\
+\midrule
+No learning (control) & 4\% & 8\% & $+0.000$ \\
+One night's sleep (160 dreams) & \best{69\%} & \best{92\%} & $+0.051$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+
+\begin{tabular}{@{}lc@{}}
+\toprule
+Available Source (12 post-sleep questions) & Correct \\
+\midrule
+Saved moments only (personal layer reset) & 1 / 12 \\
+Weights only (stored moments disabled) & \best{7 / 12} \\
+Both weights and stored moments & \best{8 / 12} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One night of sleep lifts free-form own-words recall from 4\% to \textbf{69\%} and multiple-choice accuracy from 8\% to \textbf{92\%}, at a general-dialogue cost of $+0.051$ bits/char (just above our $+0.050$ target). The source check, though small, indicates that knowledge moved into the synaptic weights: disabling stored hippocampal moments after sleep retains 7/12 correct answers (vs.\ 8/12 with both), whereas resetting the personal layer while keeping stored moments drops accuracy to 1/12.
+
+\paragraph{Error pattern.}
+The run logged its first eight replies, all to colour questions. Five were right, and all three misses were \emph{binding errors}: Carbon 0 gave the other fact taught alongside the one asked about. For example, while \emph{``what colour is a vrispo?''} yielded the exact answer \emph{``a vrispo is brown.''}, another query from the same session (\emph{``what colour is a thwilbo?''}) produced \emph{``a xlundo is white.''} Every miss in the source check with weights and stored moments both available was of the same type.
+
+\paragraph{The Transformer in its own words.}
+We have not run the Transformer on this told-three-times test. We did ask it for free-form answers in an earlier test in which each fact was told once (48 questions, the same four kinds of fact). It answered 4\% later in the same chat, 2\% in a new chat before any fine-tuning, and 6\% in a new chat after nightly all-layer fine-tuning. Given a simple lookup over its saved notes, it answered 23\%, 21\%, and 27\%. Carbon 0, also told once and with memory rules off, answered 4\% after sleep (24 questions). With a single exposure, then, neither model reliably states new facts from its weights, and the 69\% should not be read as an advantage over the Transformer.
+
+\subsection{Multi-Day Retention, Cost, and Transformer Comparison}
+\label{sec:comparison}
+
+To evaluate retention across fact categories and longer horizons, chat history and saved text were wiped before every query and answers were scored by multiple choice from the cortex's forecast alone, so only consolidated weights could answer. Table~\ref{tab:comparison} compares Carbon 0 against the matched 24.14M-parameter Transformer.
+
+\begin{table}[t]
+\centering
+\caption{Carbon 0 vs.\ a matched 24.14M-parameter character-level Transformer trained on the same corpus and fine-tuned nightly on all layers with 50\% replay. All recall metrics use multiple choice with saved text wiped.}
+\label{tab:comparison}
+\small
+\begin{tabularx}{\textwidth}{@{}Xcc@{}}
+\toprule
+Metric / Benchmark & Carbon 0 (25.27M fwd) & Transformer (24.14M) \\
+\midrule
+Base language modeling (held-out SODA, BPC $\downarrow$) & 1.118 & \best{0.808} \\
+\midrule
+Single-night category recall: colour (right / swapped) & \best{98\%} / 2\% & 95\% / 5\% \\
+Single-night category recall: name & 83\% & \best{100\%} \\
+Single-night category recall: likes & 97\% & \best{100\%} \\
+Single-night category recall: event & 67\% & \best{100\%} \\
+\midrule
+Multi-day retention: 5 days (2 facts/day) & 75\% & \best{96\%} \\
+Multi-day retention: 15 days (2 facts/day, 60 questions) & 42\% & not measured \\
+Multi-day retention: 40 days (0--9 / 10--19 / 20--29 / 30--39 d) & 17.5/15/32.5/25\% & \best{60/70/72.5/70\%} \\
+\midrule
+General-dialogue damage: 5 days / 40 days ($\Delta$ BPC $\downarrow$) & \best{$+0.024$} / \best{$+0.030$} & $+0.044$ / $+0.052$ \\
+\midrule
+Nightly consolidation time (4 CPU threads $\downarrow$) & \best{37.5\,s} & 128.3\,s \\
+Extra RAM during nightly consolidation ($\downarrow$) & \best{2.8\,MB} & 1{,}550.8\,MB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Compute and memory efficiency.}
+Because Carbon 0 maintains no autograd tape and no per-parameter AdamW state, one night of sleep consolidation on four CPU threads requires \textbf{2.8\,MB} of extra RAM and \textbf{37.5\,s}, versus \textbf{1{,}550.8\,MB} and \textbf{128.3\,s} for all-layer Transformer fine-tuning (${\approx}550\times$ lower incremental memory and $3.4\times$ faster). These figures count memory used during the night beyond what the process held just before it. They leave out Carbon 0's personal layer, which is allocated when a user is created: ${\approx}186\text{ MB}$ in the released code, which reserves space for every layer although only the top two and the readouts ever change. They also leave out the Transformer's own weights (${\approx}97\text{ MB}$), which fine-tuning edits in place. Total process resident memory during the test harness was 2.9\,GB for Carbon 0 and 3.4\,GB for the Transformer.
+
+\paragraph{Transformer variants.}
+Restricting Transformer fine-tuning to only its top two layers matched Carbon 0's low 5-day damage ($+0.022$ vs.\ $+0.024$ BPC) while retaining 90\% of facts over 5 days; its nightly CPU cost was not benchmarked, so our cost comparison applies strictly to all-layer fine-tuning. Removing replay from Transformer fine-tuning worsened both 5-day damage ($+0.083$ BPC) and retention (84\%).
+
+\paragraph{A likely cause of multi-week forgetting.}
+Carbon 0 retains 75\% of facts over 5 days, 42\% over 15 days, and ${\approx}22\%$ over 40 days (vs.\ ${\approx}70\%$ for the Transformer). We think the size cap is the main reason. In an informal local check, whose log we did not keep, the personal layer reached its Frobenius cap ($\gamma = 0.15$, Eq.~\ref{eq:cap}) around day 5. After that, each night's update scales down the entire matrix, weakening all stored facts together. If so, old and new facts should fade alike, and they do: in the 15-day run Carbon 0 kept 42.5\% of facts taught in the last ten days and 40\% of older ones, and the 40-day results show no advantage for recent facts. This evidence is consistent with the cap but does not prove it. Changing the cap, for example to a per-neuron one, is the direct test, and we have not yet completed it.
+
+\subsection{Negative Result: Awake Learning Without Sleep}
+\label{sec:awake}
+
+To test whether Carbon 0 can learn without sleep, we enabled online updates to the personal layer on every heard character during waking conversation (with memory rules off) across five learning rates (Table~\ref{tab:awake}).
+
+\begin{table}[t]
+\centering
+\caption{Online awake learning during conversation without sleep (48 facts, memory rules off). Weight changes register in multiple choice, but free-form recall stays near control and every rate exceeds our $+0.05$ BPC damage limit.}
+\label{tab:awake}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Awake Learning Rate & Own Words & Multiple Choice & Damage ($\Delta$ BPC) \\
+\midrule
+$0$ (control) & 4\% & 8\% & $+0.000$ \\
+$1 \times 10^{-5}$ & 6\% & 46\% & $+0.087$ \\
+$3 \times 10^{-5}$ & 4\% & 54\% & $+0.172$ \\
+$1 \times 10^{-4}$ & 4\% & 54\% & $+0.465$ \\
+$3 \times 10^{-4}$ & 2\% & 35\% & $+1.315$ \\
+$1 \times 10^{-3}$ & 0\% & 25\% & $+6.962$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Although online updates alter weights enough to lift multiple-choice accuracy well above chance (up to 54\%), own-words recall stays at control level (0--6\%) and even the smallest learning rate ($10^{-5}$) degrades general dialogue by $+0.087$ bits/char, escalating to $+6.962$ bits/char at $10^{-3}$. In the form we tested, learning while awake does not produce usable recall, and sleep does. The awake updates did not include replay of general conversation, so this test does not separate the effect of sleep from the effect of replay.
+
+\subsection{Hand-Written Product Rules and a Self-Correction}
+\label{sec:rules}
+
+The default interactive chat client (\texttt{carbon0\_chat.py}) includes non-learned product rules: a transcript lookup rule that locates the user's statement in saved chat and repeats it with pronouns flipped (\emph{``my''} $\to$ \emph{``your''}), character-by-character copying of novel words, fixed identity responses, and a fallback \emph{``i don't know yet. can you tell me?''} for unmatched personal questions.
+
+In an earlier internal evaluation, an in-conversation recall score of 100\% was mistakenly attributed to neural learning; auditing revealed that the transcript-lookup rule produced the score. With the rules disabled, recall on the same kind of test dropped to 4\%. We report this explicitly because product heuristics can easily masquerade as continual learning in conversational evaluations. All own-words results claimed for Carbon 0 were therefore measured with memory rules disabled, and the released client has a \texttt{-{}-pure} switch that disables them. The fixed identity responses stay on in that mode.
+
+\subsection{Base Language Quality}
+\label{sec:language}
+
+On held-out SODA dialogue, Carbon 0 achieves \textbf{1.118 bits per character}, compared with \textbf{0.808 bits per character} for the matched 24.14M-parameter Transformer. Carbon 0's free-form replies are short and frequently wander off-topic, particularly immediately after being told a new fact.
+
+% -----------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limits}
+
+Carbon 0 is an early research prototype with substantial limitations that define the scope of our claims:
+\begin{enumerate}
+  \item \textbf{Repetition requirement.} All main own-words results repeated each fact 3 times. In an earlier single-exposure test (24 questions across the four kinds of fact), post-sleep own-words recall was only 4\%. The scaling curve between 1 and 3 exposures has not yet been mapped.
+  \item \textbf{Small, templated tests.} The own-words test has 48 questions, 12 for each of four fact templates, and we did not log the score for each kind. The source check has 12 questions, all about colours.
+  \item \textbf{Same-day interference and multi-week fading.} Facts taught together are often swapped in free generation, and 40-day retention falls to ${\approx}22\%$, probably because of the global norm cap.
+  \item \textbf{General-dialogue damage at threshold.} Single-night damage in the 48-fact own-words test ($+0.051$ BPC) sat marginally above our $+0.050$ BPC budget.
+  \item \textbf{Experimental baselines and variance.} Carbon 0 was pretrained once with a single random seed (\texttt{SEED=0}). We compared against a Transformer rather than BIB-3 trained with backpropagation, tested the Transformer's free-form answers only with facts told once, and did not benchmark parameter-efficient fine-tuning (e.g., LoRA) or top-2-layer Transformer CPU memory costs. CPU timings were measured on a cloud VM rather than a mobile handset.
+  \item \textbf{Unhelpful practice stage.} The dopamine-based actor--critic practice stage did not measurably improve dialogue or recall in this version.
+  \item \textbf{Not for factual or safety-critical use.} Carbon 0 is a small research model and must not be relied upon for factual information or advice.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+Carbon 0 demonstrates that a conversational language model trained from scratch without backpropagation can acquire new facts after deployment into its own weights via offline sleep replay, and express them in its own words in a new conversation---at ${\approx}550\times$ lower incremental memory and $3.4\times$ lower CPU time than all-layer Transformer fine-tuning. Equally important, our experiments map where this approach currently breaks: it requires repetition, conflates facts taught on the same day, fades over weeks, trails a Transformer in base fluency and retention, and did not gain usable recall from learning during conversation without sleep. Addressing single-exposure encoding and per-neuron capacity bounds is the focus of our next generation of models.
+
+\paragraph{Reproducibility.}
+The model weights (\texttt{carbon0\_device.pt}, 170\,MB; \texttt{carbon0\_base.pt}, 938\,MB), the CPU chat client (\texttt{carbon0\_chat.py}), Kaggle notebooks for dataset construction, pretraining, and evaluation, and the raw logs of the reported evaluations are openly released under the Apache-2.0 license at \url{https://github.com/tgakathunderr/Carbon-0} and \url{https://huggingface.co/UnikAILab/Carbon-0}. Evaluation seeds are fixed in the released notebooks.
+
+\setlength{\bibsep}{3pt plus 1pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

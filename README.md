@@ -67,7 +67,7 @@ The memory figures are the *extra* memory used while learning. They leave out Ca
 beforehand (about 186 MB in this code), and the Transformer's own weights (about 97 MB). The whole test process used 2.9 GB
 for Carbon 0 and 3.4 GB for the Transformer.
 
-Full tables, method and limits: `MODEL_CARD.md` and `paper/carbon0_paper.md`.
+Full tables, method and limits: `MODEL_CARD.md` and the paper ([PDF](paper/carbon0_paper.pdf), [text](paper/carbon0_paper.md)).
 
 ## Repository
 
@@ -77,7 +77,7 @@ Full tables, method and limits: `MODEL_CARD.md` and `paper/carbon0_paper.md`.
 | `notebooks/` | Kaggle notebooks: dataset, training, evaluation, sleep and in-chat learning tests |
 | `src/` | Source of the training and evaluation notebooks |
 | `results/` | Logs of every run reported |
-| `paper/` | Paper draft |
+| `paper/` | Paper: PDF, text version and LaTeX source |
 
 ## Reproduce
 

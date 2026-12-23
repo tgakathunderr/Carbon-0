@@ -154,7 +154,9 @@ talk"; that line is hand-written, and the tests show Carbon 0 learns in sleep, n
 
 ## Use
 
-Code, notebooks, logs and paper: [https://github.com/tgakathunderr/Carbon-0](https://github.com/tgakathunderr/Carbon-0)
+Paper: [PDF](https://github.com/tgakathunderr/Carbon-0/blob/master/paper/carbon0_paper.pdf)
+
+Code, notebooks and logs: [https://github.com/tgakathunderr/Carbon-0](https://github.com/tgakathunderr/Carbon-0)
 
 
 ```bash
