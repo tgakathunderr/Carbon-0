@@ -52,7 +52,8 @@ hand-written memory rules (see the model card).
 | | Carbon 0 | Same-size Transformer (all layers fine-tuned, with replay) |
 |---|---|---|
 | Told 3x, after one sleep, says the fact in its own words (rules off) | 69% (control 4%) | not tested |
-| Same, picks it among 11 options | 92% (control 8%) | not tested |
+| Told once, after one night, says the fact in its own words (rules off) | 4% | 6% (27% with a note lookup) |
+| Told 3x, after one sleep, picks it among 11 options | 92% (control 8%) | not tested |
 | Facts kept over 5 days (multiple choice) | 75% | 96% |
 | Facts kept over 40 days | about 22% | about 70% |
 | Damage to general chat after learning | +0.024 bits | +0.044 bits |
@@ -62,8 +63,9 @@ hand-written memory rules (see the model card).
 A Transformer that fine-tunes only its top two layers does about as little damage as Carbon 0 (+0.022 bits) and keeps more
 over 5 days (90%). The cost of its night was not measured, so the cost comparison is with all-layer fine-tuning only.
 
-The memory figures are the *extra* memory used while learning. The whole test process used 2.9 GB for Carbon 0 and 3.4 GB
-for the Transformer.
+The memory figures are the *extra* memory used while learning. They leave out Carbon's personal layer, which is set up
+beforehand (about 186 MB in this code), and the Transformer's own weights (about 97 MB). The whole test process used 2.9 GB
+for Carbon 0 and 3.4 GB for the Transformer.
 
 Full tables, method and limits: `MODEL_CARD.md` and `paper/carbon0_paper.md`.
 
@@ -80,13 +82,13 @@ Full tables, method and limits: `MODEL_CARD.md` and `paper/carbon0_paper.md`.
 ## Reproduce
 
 1. Run `notebooks/1_build_dataset.ipynb` on Kaggle (CPU).
-2. Run `notebooks/2_train_v10.ipynb` on a Kaggle GPU with the dataset attached (about 7.5 h).
+2. Run `notebooks/2_train_v10.ipynb` on a Kaggle GPU with the dataset attached (about 7.5 h: 6.2 h of training, then its tests).
 3. Run `notebooks/3_evaluate_v10.ipynb` (GPU) and `notebooks/6_learning_while_chatting` (CPU).
 
 ## Limitations
 
-Needs repetition (told once: 4% recall after sleep); own-words recall tested on one kind of fact; mixes up facts
-told together; fades over weeks; rough language; one training seed; compared with a Transformer, not with the same
+Needs repetition (told once: 4% recall after sleep); small tests (48 own-words questions over four kinds of fact); mixes up
+facts told together; fades over weeks; rough language; one training seed; compared with a Transformer, not with the same
 network trained by backprop. Details in the model card.
 
 ## Licence

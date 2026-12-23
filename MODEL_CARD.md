@@ -56,7 +56,7 @@ also keeps facts better and writes better (see the results and limits below).
 | Architecture | BIB-3 brain architecture: local-credit cortex, hippocampus, sleep, memory voices |
 | Size | 6 layers x 2048 neurons; 25.27M forward synapses, 47.67M in total (with feedback) |
 | Input / output | English text, one character at a time (49 symbols) |
-| Training | Local rules only, no backprop; about 7.5 h on one free Kaggle GPU |
+| Training | Local rules only, no backprop; about 6.2 h on one free Kaggle GPU |
 | Training data | about 232M characters of openly licensed dialogue and simple text |
 | Runs on | CPU (PyTorch); one night of learning takes 37.5 s and 2.8 MB extra on 4 threads |
 | Licence | Apache 2.0 (code and weights) |
@@ -80,21 +80,28 @@ answer is ranked against 10 others by the model's own prediction (chance is abou
 answers freely and the reply must contain the right value.
 
 ### Learning new facts in sleep, recalled in its own words (memory rules off)
-Each fact told 3 times, 4 lines of other chat, one night's sleep, asked in a new chat. 48 questions.
+Each fact told 3 times, 4 lines of other chat, one night's sleep, asked in a new chat. 48 questions: 12 each about the
+colours of made-up things, names, likes and events. The score for each kind was not logged.
 
 | condition | own words | multiple choice | damage to general chat |
 |---|---|---|---|
 | no learning (control) | 4% | 8% | +0.000 bits |
 | **one night's sleep** | **69%** | **92%** | **+0.051 bits** |
 
-Source check (12 questions): after sleep, with stored moments switched off, 7/12 right; with only stored moments
+Source check (12 of the colour questions): after sleep, with stored moments switched off, 7/12 right; with only stored moments
 (personal layer reset), 1/12. The recall comes from the weights.
 
 Example (memory rules off): *"what colour is a vrispo?"* -> *"a vrispo is brown."*
 A miss from the same test: *"what colour is a thwespo?"* (told: green) -> *"a xlulb is yellow."*, the other fact told that day.
 
+**The Transformer in its own words.** It has not been run on this told-3-times test. In an earlier test with each fact told
+once (48 questions), it answered 6% in a new chat after a night of fine-tuning, and 27% with a simple lookup over its saved
+notes. Carbon 0, also told once with the memory rules off, answered 4% after sleep (24 questions). So told once, neither
+learns facts reliably this way, and the 69% is not a win over the Transformer.
+
 ### Keeping facts, compared with a Transformer of the same size
-Chat and saved text wiped before asking, so only weights can answer. Multiple choice.
+Chat and saved text wiped before asking, so only weights can answer. Multiple choice. Both models were tuned first (Carbon's
+sleep setting from 4 options, the Transformer's learning rate from 5), and some colour facts used for tuning are also in these tests.
 
 | test | Carbon 0 | Transformer (24.14M, fine-tuned each night with replay) |
 |---|---|---|
@@ -103,7 +110,7 @@ Chat and saved text wiped before asking, so only weights can answer. Multiple ch
 | likes | 97% | 100% |
 | event | 67% | 100% |
 | facts over 5 days | 75% | 96% |
-| facts over 15 days | 42% | not measured |
+| facts over 15 days (60 questions) | 42% | not measured |
 | facts over 40 days (kept, by age 0-9 / 10-19 / 20-29 / 30-39 days) | 17.5 / 15 / 32.5 / 25% | 60 / 70 / 72.5 / 70% |
 | damage to general chat after 5 days / 40 days | +0.024 / +0.030 bits | +0.044 / +0.052 bits |
 | one night of learning (4 CPU threads) | 37.5 s, 2.8 MB extra | 128.3 s, 1550.8 MB extra |
@@ -111,13 +118,14 @@ Chat and saved text wiped before asking, so only weights can answer. Multiple ch
 A Transformer that fine-tunes only its top two layers does about as little damage as Carbon 0 (+0.022 bits) and keeps more
 over 5 days (90%). The cost of its night was not measured, so the cost comparison is with all-layer fine-tuning only.
 
-The memory figures are the *extra* memory used while learning. The whole test process used 2.9 GB for Carbon 0 and 3.4 GB
-for the Transformer.
+The memory figures are the *extra* memory used while learning. They leave out Carbon's personal layer, which is set up
+beforehand (about 186 MB in this code), and the Transformer's own weights (about 97 MB). The whole test process used 2.9 GB
+for Carbon 0 and 3.4 GB for the Transformer.
 
 ### Learning during a chat, without sleep (memory rules off)
 The weights change as Carbon hears you, but this gives no recall in its own words, and every learning rate tried
 damaged general chat beyond the +0.05-bit limit (best: 46% multiple choice, 6% own words, +0.087 bits).
-Carbon 0 learns in sleep, not mid-conversation.
+Carbon 0 learns in sleep, not mid-conversation. (Learning while awake with replay was not tested.)
 
 ### Language
 Bits per character on held-out SODA dialogue (lower is better): Carbon 0 **1.118**, Transformer **0.808**.
@@ -130,7 +138,9 @@ The default chat (`carbon0_chat.py`) includes rules that are **not** learning:
 - fixed answers to "who are you / who made you / what can you do / are you human";
 - "i don't know yet. can you tell me?" for personal questions when nothing matches.
 
-These make the product feel reliable. **None of the results above uses them.** Run `python carbon0_chat.py carbon0_device.pt yourname --pure` to switch the memory rules
+These make the product feel reliable. **Carbon's own-words results above were measured with the memory rules off.** The
+comparison with the Transformer was run with them on, but its scores come from the model's own predictions, which the rules
+do not enter. Run `python carbon0_chat.py carbon0_device.pt yourname --pure` to switch the memory rules
 off and talk to what the weights learned. The fixed identity answers stay on in `--pure`. One of them says "i learn while we
 talk"; that line is hand-written, and the tests show Carbon 0 learns in sleep, not during the chat.
 
@@ -162,15 +172,16 @@ Each user's Carbon is saved in `~/.carbon0/<name>.pt`.
 
 - **Needs repetition.** Told 3 times, 69% recall after sleep. In an earlier test where facts were told once
   (mixed kinds of fact, 24 questions), recall after sleep was 4%.
-- **One kind of fact tested in its own words** (colours of made-up things). Names, likes and events were tested by
-  multiple choice only.
-- **Mixes up facts told together.** Most own-words errors give the colour of the other thing told that day.
-- **Fades over weeks.** The personal layer has a size cap; once full, each night shrinks the whole layer, so stored
-  facts fade. A fix is designed but not yet tested.
+- **Small tests.** The own-words test has 48 questions, 12 for each of four kinds of fact. The source check has 12, all
+  about colours.
+- **Mixes up facts told together.** In the logged replies of the told-3-times tests, every miss gave the
+  other fact told that day.
+- **Fades over weeks.** The personal layer has a size cap; once full, each night shrinks the whole layer. We think
+  that is why stored facts fade, but have not proved it. A fix is designed but not yet tested.
 - **Damage sits at the limit** (+0.051 bits per night in the own-words test).
 - **Rough language.** Replies often wander, especially right after being told a fact.
 - **Evidence limits.** One training seed. The comparison model is a Transformer, not Carbon's own network trained
-  with backprop. The Transformer was not tested in its own words. Costs were measured on a Kaggle CPU, not a phone.
+  with backprop. The Transformer's own-words test used facts told once, not 3 times. Costs were measured on a Kaggle CPU, not a phone.
 - Not for factual questions, advice, or any safety-relevant use.
 
 ## Training data

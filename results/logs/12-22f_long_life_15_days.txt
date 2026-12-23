@@ -1,0 +1,30 @@
+Kaggle notebook carbon-0-long-life, 22 December 2026 (CPU). The run was stopped after this first setting, which is the released one.
+Ignore the "layer only" and "stored memories only" lines: this test scores the forecast alone, so it never consults stored memories.
+
+Writing carbon0_chat.py
+brain: /kaggle/input/notebooks/tgunikai/carbon-0-v10/carbon0/carbon0_device.pt
+device: cpu
+shipped (0.15, top 2): right 42% of 60 | damage +0.026 bits | 76.0 min
+    layer only 42%, stored memories only 12%
+
+RESULT (longlife_results.json)
+{
+ "screen": {
+  "shipped (0.15, top 2)": {
+   "right": 0.417,
+   "n": 60,
+   "kept_by_age_days": {
+    "0-9": 0.425,
+    "10-19": 0.4
+   },
+   "drift_by_day": {
+    "5": 0.0205,
+    "10": 0.0178,
+    "15": 0.0262
+   },
+   "drift": 0.0262,
+   "layer only": 0.417,
+   "stored memories only": 0.117
+  }
+ }
+}
