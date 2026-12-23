@@ -22,6 +22,9 @@ datasets:
 
 **A language model that keeps learning after it's deployed: it sleeps, replays what you told it that day, and updates its own weights, with no backpropagation.**
 
+**[Talk to Carbon 0 in your browser](https://huggingface.co/spaces/UnikAILab/Carbon-0)**. It runs on your own device, so what
+you type is not sent anywhere. The first visit downloads 134 MB, and sleep needs a recent browser with WebGPU.
+
 Carbon 0 is a small continual learning model from UnikAI Lab, built on the **BIB-3 brain architecture**. It is trained entirely with local learning rules: no backpropagation at any
 stage. After pretraining, its base is frozen and each user gets a small personal layer that learns new facts
 **while Carbon sleeps**.

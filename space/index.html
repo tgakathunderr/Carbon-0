@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to Carbon 0</title>
+<meta name="description" content="Chat with Carbon 0, a small language model that keeps learning after it's deployed. It runs in your browser.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/serif-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://www.unikai.in" target="_blank" rel="noopener"><img src="logo.svg" alt="" width="26" height="26">UnikAI Lab</a>
+  <nav aria-label="Carbon 0 links">
+    <a href="https://huggingface.co/UnikAILab/Carbon-0" target="_blank" rel="noopener">Model</a>
+    <a href="https://github.com/tgakathunderr/Carbon-0/blob/master/paper/carbon0_paper.pdf" target="_blank" rel="noopener">Paper</a>
+    <a href="https://github.com/tgakathunderr/Carbon-0" target="_blank" rel="noopener">Code</a>
+  </nav>
+</header>
+
+<main>
+  <section id="intro" class="intro" aria-labelledby="title">
+    <h1 id="title">Talk to Carbon&nbsp;0</h1>
+    <p class="lead">A small language model that keeps learning after it's deployed. When you put it to sleep, it replays what you told it and updates its own weights, with no backpropagation.</p>
+    <p>It runs on your own device. What you type is not sent anywhere.</p>
+    <button id="wake" class="primary" type="button" disabled>Wake Carbon 0</button>
+    <p class="fine" id="size">134 MB download the first time. Best on a laptop or desktop.</p>
+    <div id="loading" hidden>
+      <progress id="bar" max="1" value="0" aria-label="Download progress"></progress>
+      <p id="loadText" class="fine" role="status"></p>
+    </div>
+  </section>
+
+  <section id="room" class="room" hidden aria-label="Conversation with Carbon 0">
+    <div class="chat">
+      <div id="log" class="log" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
+      <div id="chips" class="chips" aria-label="Things to say"></div>
+      <form id="form" autocomplete="off">
+        <label class="sr" for="say">Message</label>
+        <input id="say" type="text" maxlength="200" placeholder="Say something in English" enterkeyhint="send">
+        <button id="send" class="primary" type="submit">Send</button>
+      </form>
+    </div>
+
+    <aside aria-label="Sleep and settings">
+      <div class="card">
+        <h2>Sleep</h2>
+        <p id="day" class="day"></p>
+        <p id="sleepHelp">Tell it something two or three times, then let it sleep. It learns only while asleep.</p>
+        <button id="sleep" type="button" class="primary" disabled>Put Carbon to sleep</button>
+        <p id="sleepNote" class="fine" role="status"></p>
+        <div class="row">
+          <button id="fresh" type="button">New chat</button>
+          <button id="forget" type="button">Start over</button>
+        </div>
+      </div>
+
+      <form id="test" class="card">
+        <h2>Watch it learn a fact</h2>
+        <p>Carbon hears this three times, sleeps, then answers in a new chat with its memory rules off.</p>
+        <p class="fact">a <label class="sr" for="word">Made-up word</label><input id="word" value="zorblet" maxlength="12" pattern="[a-zA-Z]{3,12}" title="3 to 12 letters" required>
+        is <label class="sr" for="colour">Colour</label><select id="colour"></select></p>
+        <button id="runTest" type="submit" disabled>Run it</button>
+      </form>
+
+      <div class="card">
+        <label class="switch"><input id="rules" type="checkbox" checked><span>Memory rules</span></label>
+        <p class="fine">On: Carbon may look up your sentences and copy your words. Off: the model answers on its own.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="night" class="night" hidden aria-live="off">
+    <p class="nightTitle">Carbon is asleep</p>
+    <p id="dream" class="dream"></p>
+    <progress id="nightBar" max="1" value="0" aria-label="Night progress"></progress>
+    <p id="nightText" class="fine" role="status"></p>
+  </section>
+
+  <section class="notes" aria-labelledby="expect">
+    <h2 id="expect">What to expect</h2>
+    <ul>
+      <li>It's a small research model. Replies are often clumsy or make no sense.</li>
+      <li>It needs repetition. In our test, facts told three times came back 69% of the time after one sleep. Told once, 4%.</li>
+      <li>It can mix up facts told on the same day, and it forgets over weeks.</li>
+      <li>Don't rely on it for facts or advice.</li>
+    </ul>
+  </section>
+</main>
+<noscript><p class="notes">Carbon 0 runs in your browser, so this page needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

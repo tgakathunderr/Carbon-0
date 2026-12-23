@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Carbon 0 recall in the browser</title><pre id="log">running</pre>
+<script type="module">
+// The paper's own-words test, in the browser: 2 facts told 3 times each, 4 lines of other chat, one sleep, new chat.
+import { loadManifest, loadFile } from "../js/weights.js";
+import { findGpu, GpuNet } from "../js/gpu.js";
+import { Brain } from "../js/brain.js";
+import { Talker } from "../js/talker.js";
+const log = (s) => { document.getElementById("log").textContent += "\n" + s; };
+try {
+  const manifest = await loadManifest("../weights"), chat = await loadFile("../weights", "chat.bin", manifest);
+  const night = await loadFile("../weights", "sleep.bin", manifest), days = await (await fetch("facts.json")).json();
+  const net = new GpuNet(await findGpu(), chat, manifest), t = new Talker(new Brain(net, chat, manifest));
+  t.rules = false; t.brain.prepareSleep(night); await t.start();
+  let before = 0, after = 0, n = 0;
+  const ask = async (f, o) => { const { reply } = await t.turn(f.ask, { learn: false }); await t.pause(); return [reply, reply.includes(f.val) && !reply.includes(o.val)]; };
+  for (const { kind, facts: [a, b], filler } of days) {
+    const t0 = performance.now();
+    await t.forget();
+    for (let k = 0; k < 3; k++) { await t.turn(a.tell); await t.turn(b.tell); }
+    for (const line of filler) await t.turn(line);
+    await t.pause();
+    for (const [f, o] of [[a, b], [b, a]]) before += (await ask(f, o))[1];
+    const t1 = performance.now(); await t.sleep(); const night_s = (performance.now() - t1) / 1000; await t.pause();
+    for (const [f, o] of [[a, b], [b, a]]) { const [reply, ok] = await ask(f, o); after += ok; n++; log(`${ok ? "right" : "WRONG"} ${kind}: ${f.ask} -> ${reply}   (told ${f.val})`); }
+    log(`   so far: before sleep ${before}/${n}, after sleep ${after}/${n}; night ${night_s.toFixed(0)} s, day ${((performance.now() - t0) / 1000).toFixed(0)} s`);
+  }
+  log("DONE");
+} catch (e) { log("FAILED " + e.stack); }
+</script>

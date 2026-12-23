@@ -2,6 +2,9 @@
 
 **A language model that keeps learning after it's deployed: it sleeps, replays what you told it that day, and updates its own weights, with no backpropagation.**
 
+**[Talk to Carbon 0 in your browser](https://huggingface.co/spaces/UnikAILab/Carbon-0)**. It runs on your own device, so what
+you type is not sent anywhere. The first visit downloads 134 MB, and sleep needs a recent browser with WebGPU.
+
 Made by UnikAI Lab. Built on the [BIB-3 brain architecture](https://github.com/tgakathunderr/BIB-3).
 
 Carbon 0 is trained with local learning rules only: no backpropagation at any stage. After pretraining its base is
@@ -74,6 +77,7 @@ Full tables, method and limits: `MODEL_CARD.md` and the paper ([PDF](paper/carbo
 | Path | What |
 |---|---|
 | `carbon0_chat.py` | Run Carbon 0 (CPU). `--pure` switches the memory rules off |
+| `space/` | The browser version (JavaScript and WebGPU), with the tests that compare it with the Python original |
 | `notebooks/` | Kaggle notebooks: dataset, training, evaluation, sleep and in-chat learning tests |
 | `src/` | Source of the training and evaluation notebooks |
 | `results/` | Logs of every run reported |

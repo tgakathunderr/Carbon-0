@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Carbon 0 parity</title><pre id="log">running</pre>
+<script type="module">
+import { loadManifest, loadFile } from "../js/weights.js";
+import { findGpu, GpuNet } from "../js/gpu.js";
+import { Brain } from "../js/brain.js";
+import { Talker } from "../js/talker.js";
+import { compareHearing, worst } from "./compare.js";
+const log = (...a) => { document.getElementById("log").textContent += "\n" + a.map((x) => typeof x === "string" ? x : JSON.stringify(x)).join(" "); };
+try {
+  const manifest = await loadManifest("../weights"), chat = await loadFile("../weights", "chat.bin", manifest);
+  const night = await loadFile("../weights", "sleep.bin", manifest), ref = await (await fetch("reference.json")).json();
+  const device = await findGpu(); if (!device) throw new Error("no webgpu");
+  device.addEventListener("uncapturederror", (e) => log("GPU ERROR", e.error.message.slice(0, 600)));
+  const net = new GpuNet(device, chat, manifest), brain = new Brain(net, chat, manifest), t = new Talker(brain);
+  await t.start();
+  let t0 = performance.now();
+  log("hearing, largest gaps:", await compareHearing(t, ref), Math.round(performance.now() - t0), "ms");
+  log("moments", brain.yours.count, "python", ref.stored);
+  brain.prepareSleep(night);
+  t0 = performance.now();
+  await t.sleep({ dreams: ref.picks.length, pick: ref.picks });
+  log(ref.picks.length, "dreams", Math.round(performance.now() - t0), "ms");
+  const mine = await net.exportLayer(), W = 2048;
+  const block = (m, r, c, want) => { let gap = 0, big = 0; want.forEach((row, i) => row.forEach((v, j) => { gap = Math.max(gap, Math.abs(m[(r + i) * W + c + j] - v)); big = Math.max(big, Math.abs(v)); })); return +(gap / big).toExponential(2); };
+  const vec = (a, w) => +(worst(a, w) / Math.max(...w.map(Math.abs))).toExponential(2);
+  const L = ref.layer, norm = (m) => Math.sqrt(m.reduce((a, b) => a + b * b, 0));
+  log("learned synapses, largest gap / largest change:", { W4: block(mine.W4, 0, 0, L.W4), W5: block(mine.W5, 1000, 500, L.W5), eW: block(mine.eW, 0, 0, L.eW), b4: vec(mine.b4, L.b4), b5: vec(mine.b5, L.b5), eb: vec(mine.eb, L.eb) });
+  log("norms", [norm(mine.W4), norm(mine.W5), norm(mine.eW)], "python", [L.norms[4], L.norms[5], L.norms[6]]);
+  await t.pause(); await t.hear("u: what colour is a zorblet?\nb: ", true);
+  log("after sleep: odds gap", worst(t.now.last.odds, ref.slept.odds), "key gap", worst(t.now.last.key, ref.slept.key));
+  // the size limit: pretend the core is tiny, so your layer must be shrunk to the limit
+  const keep = manifest.norms; manifest.norms = { W4: 1, W5: 1, eW_forecast: 0.1 };
+  await net.bound(); const small = await net.exportLayer(); manifest.norms = keep;
+  log("shrunk to", [norm(small.W4), norm(small.W5), norm(small.eW)], "want", [0.15, 0.15, 0.015]);
+  log("DONE");
+} catch (e) { log("FAILED", e.stack); }
+</script>
